@@ -1,0 +1,392 @@
+[
+  {
+    "id": "ds_01_nyt_3beat_whip_ink_dim",
+    "name": "3-Beat Headline Whip-Pan + Typographic Ink Dimming",
+    "category": "evidence_reveal",
+    "style_bucket": "investigative_editorial",
+    "timestamps": [
+      "00:34.36-00:36.68",
+      "01:47.00-01:54.50"
+    ],
+    "layer_stack": [
+      "BG: Off-white editorial paper #ECEEEF with radial vignette #B8BCC2 (25-32%)",
+      "Content: High-res DOM/SVG newspaper article (Cheltenham/Georgia Bold Italic) with non-focused words dimmed to #7A7A7A (~38% opacity)",
+      "Hero Phrase: Active phrase at full #0A0A0A ink contrast",
+      "Camera 3D: 3D tilted plane + 2-frame directional motion blur (35-50px) between phrase beats + 1.5-3% micro-creep during hold",
+      "Optics: Tilt-shift top/bottom Gaussian DOF blur + subtle CA (0.6px hold / 1.3px whip)"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f02": "2-frame vertical whip-scroll blur entering full NYT page",
+      "f03_f15": "13-frame establishing wide hold of full headline with subtle push-in",
+      "f16_f17": "2-frame directional snap blur (35px) locked to sub-boom 35.10s",
+      "f18_f27": "10-frame hold Beat 1: 'Bed Bath & Beyond' full black, rest dimmed 38%",
+      "f28_f29": "2-frame horizontal whip-pan right (50px) locked to sub-boom 35.58s",
+      "f30_f41": "12-frame hold Beat 2: 'Files for' full black, surrounding dimmed",
+      "f42_f43": "2-frame diagonal return whip-pan locked to sub-boom 36.10s",
+      "f44_f53": "10-frame hold Beat 3: 'Bankruptcy' full black, line 1 dimmed",
+      "f54": "Hard cut to pure black locked to sub-boom 36.61s (hold 0.8s)"
+    },
+    "ahpo_role": "Sediakan logo masthead media terverifikasi via Asset Hunter & seamless paper grain texture 2K (opacity 5-8%).",
+    "ahtor_engine_impl": "Render artikel asli via HTML/CSS/SVG di dalam 3D plane (Three.js/WebGL2 atau CSS3D+Canvas), animasi kamera GSAP power4.inOut 0.08s + shader 1-pass directional blur O(1) + animasi opacity per-span terkunci ±0.5 frame ke timestamp sub-boom dari audio probe.",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_02_3d_showroom_monitor_stage",
+    "name": "Persistent 3D Thematic Set & Diegetic Monitor Portal",
+    "category": "spatial_world",
+    "style_bucket": "cinematic_3d_documentary",
+    "timestamps": [
+      "08:34.00-09:15.20",
+      "17:22.00-18:22.50",
+      "31:46.00-31:52.00"
+    ],
+    "layer_stack": [
+      "BG 3D Environment: Dark abandoned retail showroom (shelving, ceiling cool-white LED dots, emissive neon store logo on far wall)",
+      "Midground Props: Matte dark desk, mouse, mousepad, POS terminal, thin-bezel Studio Display with screen light bounce on desk",
+      "Dynamic Screen Texture: Live 2D Canvas/SVG feed (stock chart or conspiracy theory node board) mapped onto monitor screen mesh",
+      "Screen Surface: Subtle LCD micro-grid, glass gradient reflection (~6%), and micro-dust specks",
+      "Camera 3D: Wide orbit establishing shot -> power3.out dive-in past bezel -> tilted macro tracking shot",
+      "Post-Grade: Controlled UnrealBloomPass on wall neon & white screen edge, shallow DOF, 3-5% film grain"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "wide_establish": "2.0-3.0s slow 3D orbital creep around dark showroom monitor establishing metaphor",
+      "dive_in": "18-30 frames (0.72-1.20s) power3.out camera dolly directly into monitor screen until bezel exits frame",
+      "macro_inside": "3D tilted screen plane (rotateY -14deg, rotateX +6deg) with shallow DOF while data/nodes animate",
+      "pull_back": "20-25 frames smooth pull-back revealing full layout inside the dark room again"
+    },
+    "ahpo_role": "Rancang aset 2D props/signage tematik (neon brand wordmark, poster dinding, tekstur meja/lantai) dan mood color-script keyframe.",
+    "ahtor_engine_impl": "Bangun 1 set 3D literal sesuai tema film di Three.js (ruang server/lab/bursa), pasangkan CanvasTexture live untuk grafik/diagram, kendalikan kamera via GSAP timeline, dan gunakan WebGL2->2D bridge hemat RAM (auto-dispose offscreen canvas).",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_03_slitscan_echo_kinetic_title",
+    "name": "Slit-Scan Horizontal Echo-Repeater & Hard Invert Title Slam",
+    "category": "title_sequence",
+    "style_bucket": "brutal_investigative_kinetic",
+    "timestamps": [
+      "02:05.08-02:11.00"
+    ],
+    "layer_stack": [
+      "BG Phase 1: Pure black #000000 (build-up) -> Phase 2: Hard 1-frame invert to studio cyclorama #F0F0F0 with radial vignette #C4C4C4",
+      "Echo Layer: Dimmed blue-slate #1B3A5C horizontal repeated copies of kicker text sliding laterally",
+      "Ribbon Bars: Thick horizontal white scanline bars accelerating beneath the title",
+      "Hero Title + Slice Matte: Condensed display title revealed via horizontal strip/Venetian displacement slices",
+      "Optics Distortion: Barrel/pincushion lens warp (Optics Compensation) + dynamic RGB chromatic split",
+      "Slam Hold: Clean full title ('THE MEME STOCK CULTS / BED BATH & BEYOND') with +2% ultra-slow scale creep + 1.3s silence drop after decay"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f03": "4 frames pure black + single centered white block cursor (█)",
+      "f04_f48": "45 frames (1.80s) rapid typewriter of kicker with horizontal echo-tiles + accelerating curved white ribbon bars under barrel warp",
+      "f49_f71": "23 frames (0.92s) hero title emerges through offset horizontal slice mattes as mechanical riser peaks",
+      "f72": "1-frame HARD INVERT SLAM to bright studio cyclorama + full crisp title locked to heavy sub-bass boom with long reverb tail",
+      "f73_f147": "75 frames (3.0s) tranquil +2% scale push-in decaying into 1.3s digital silence drop (< -48 dB)"
+    },
+    "ahpo_role": "Tentukan tipografi condensed & warna aksen brand hero (atau custom ink-bleed SVG wordmark bila diperlukan).",
+    "ahtor_engine_impl": "Implementasi penuh via Canvas2D + WebGL2 GLSL post-pass: shader barrel warp (optics compensation), horizontal strip-displacement UV offset, dynamic RGB CA, dan hard invert cut sinkron sub-bass boom.",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_04_tracked_3d_chart_death_tick",
+    "name": "Live-Tracked 3D Editorial Chart & Macro-Number Death Tick",
+    "category": "data_visualization",
+    "style_bucket": "clean_editorial_finance",
+    "timestamps": [
+      "08:34.00-09:15.20",
+      "26:34.00-26:40.00"
+    ],
+    "layer_stack": [
+      "BG: Clean matte paper/screen #EAECEF with thin horizontal gridlines #B8BFC8 (1px) and ticker label $BBBY",
+      "Data Line: Animated corporate blue polyline #1D4B9A (2.5px stroke) with tip-tracking tabular price counter",
+      "Diegetic Cursor: Real macOS arrow cursor tracking curve inflection points",
+      "Trend Overlay: Straight percentage callout line + boxed counter ('70% -> 400%') on wide monitor shot",
+      "Macro Punch-In: Extreme close-up tilted 3D price numerals filling 75% frame height with stepped downward ticks",
+      "Optics: Shallow edge DOF blur + subtle LCD micro-specks"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "surge_track": "Smooth polyline draw + live price counter updating every 2 frames ($5.58 -> $24.73) with 3D camera following polyline tip",
+      "wide_400pct": "09:04-09:06.5: Wide 3D monitor draws trend diagonal + badge climbs 70%->400% while camera eases rapidly into bezel",
+      "macro_f00_f24": "25 frames medium peak chart at $29.90 -> $29.93 -> $29.91",
+      "macro_f26": "Hard punch-in extreme macro on '$29.91' alone (75% frame height, 3D tilt + shallow DOF)",
+      "macro_f26_f78": "Stepped discrete holds (10-12 frames per tick, zero smooth easing): $29.91 -> $29.86 -> $29.77 -> $29.71 -> $29.65",
+      "macro_f80": "Hard cut to tilted Reddit panic post 'What just happened? Why is BBBY falling?'"
+    },
+    "ahpo_role": "Sediakan logo perusahaan SVG bersih untuk header grafik & kurasi angka/kurs akurat bersama Ahri.",
+    "ahtor_engine_impl": "Canvas2D/SVG polyline engine dengan tabular-nums (`font-variant-numeric: tabular-nums`), kursor SVG teranimasi Bezier, dipetakan ke 3D plane/monitor texture + mode stepped-tick macro punch-in (wajib tambah '≈ Rp…' di sebelah angka US$ untuk film studio kita).",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_05_slot_reel_pixelate_node_morph",
+    "name": "Slot-Reel Vertical Roll + Progressive De-Mosaic Identity Reveal",
+    "category": "diagram_animation",
+    "style_bucket": "conspiracy_board_3d",
+    "timestamps": [
+      "17:44.84-17:50.00"
+    ],
+    "layer_stack": [
+      "Stage: Persistent white-gray 3D board inside dark showroom monitor with subtle shadow plane",
+      "Node Mask: Rounded square clip container with subtle 3D drop shadow and rotation (rotateY ~15deg)",
+      "Reel A: Corporate entity card ('6 SIXTH STREET' blue #1A4A8A)",
+      "Reel B: B&W subject portrait (Ryan Cohen) routed through dynamic mosaic/pixelate shader",
+      "Neighbor Node: 3-layer concentric square pop-in ('Teddy') revealed via 3D camera pan/orbit",
+      "Optics: Strong tilt-shift DOF putting off-axis nodes into creamy bokeh"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f08": "9 frames establishing '6 SIXTH STREET' card on 3D plane",
+      "f10_f16": "7 frames vertical slot-reel scroll up revealing heavily pixelated 8x8 mosaic face beneath",
+      "f18_f32": "15 frames tease roll-back to corporate logo + mechanical click SFX",
+      "f34_f48": "15 frames final vertical roll up revealing B&W portrait while mosaic resolution sharpens progressively (10x10 -> 16x16 -> 32x32 -> sharp 100%)",
+      "f50_f95": "3D camera orbit-pan right (portrait falls into left bokeh) -> 3-layer concentric pop-in of 'Teddy' node -> wide monitor pull-back"
+    },
+    "ahpo_role": "Grade potret tokoh jadi B&W editorial seragam & siapkan ikon/logo entitas SVG bersih.",
+    "ahtor_engine_impl": "Three.js/WebGL2 node card dengan fragment shader pixelate dinamis (`uGridSize` interpolasi 8 -> 16 -> 32 -> 512) + UV vertical wrap scroll (slot reel) + 3-layer concentric scale stagger GSAP + kamera orbit DOF.",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_06_sec_typewriter_hl_cipher_countdown",
+    "name": "SEC Filing Typewriter + Progressive Highlighter -> Cipher Decode Countdown",
+    "category": "evidence_and_chapter",
+    "style_bucket": "investigative_thriller",
+    "timestamps": [
+      "36:06.50-36:38.50",
+      "48:11.00-48:14.00",
+      "49:23.00-49:26.00"
+    ],
+    "layer_stack": [
+      "Doc BG: Tilted 3D SEC Form 8-K document with dark radial vignette + top/bottom tilt-shift blur",
+      "Doc Text: Non-focus legal text dimmed #8A8A8A; focus sentence crisp #111111; header typed with blinking caret",
+      "Highlighter: Yellow marker #F6EB14 (mix-blend: multiply) sweeping cleanly left-to-right on exact line height",
+      "Countdown Void: Pure black #030303 with subtle ambient film dust/haze",
+      "Cipher Title: Condensed bold headline scrambling numbers/letters left-to-right + wide-tracked subtitle fading 0%->85% with subtle optical glow"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "doc_header": "36:08-36:12: 'FORM 8' -> 'FORM 8-K|' typed live with caret on 3D tilted SEC page",
+      "doc_hl": "36:16-36:36.5: Yellow highlight sweeps across key clause while camera slowly drifts",
+      "cut_f54": "Hard cut to pure black void #030303",
+      "decode_f56_f62": "Numbers scramble rapidly (0 -> 14 -> 13) then lock on '16' at f64",
+      "decode_f64_f82": "Letters scramble left-to-right (16 T -> 16 O -> 16 E -> 16 DP -> 16 DAM -> 16 DAYJ -> 16 DAYU)",
+      "lock_f84_f94": "Locked '16 DAYS / UNTIL SHARES EXTINGUISH' holds sharp with soft optical bloom"
+    },
+    "ahpo_role": "Kumpulkan teks hukum/dokumen otentik & pastikan akurasi kutipan per baris.",
+    "ahtor_engine_impl": "HTML/CSS SEC filing template dengan grid-verified line highlight sweep (patuh `accurate-hl-and-theme-craft.md`) + komponen reusable `CipherDecodeIntertitle` di `kit/pustaka/` dengan deterministic seeded scramble per frame.",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_07_roto_occluded_chapter_title",
+    "name": "Roto-Occluded Foreground Chapter Title over Atmospheric Footage",
+    "category": "chapter_divider",
+    "style_bucket": "cinematic_documentary",
+    "timestamps": [
+      "51:30.00-51:40.00"
+    ],
+    "layer_stack": [
+      "BG Footage: Slow-motion helicopter descending in desaturated steel-blue dusk (#465668)",
+      "Title Layer: Typewriter condensed bold white 'THE MEETUP' + light subtitle '2.5 months after shares have extinguished' with soft dark drop shadow (40%)",
+      "FG Occlusion Layer: Rotoscoped foreground stage lamp/barn-doors sweeping right-to-left IN FRONT OF the text",
+      "Post-Grade: Unified cool desaturated LUT + subtle film grain"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f25": "Rapid typewriter reveal 'THE MEET' -> 'THE MEETUP' centered over hovering helicopter",
+      "f26_f90": "Camera pans slowly; foreground stage lamp passes across screen naturally occluding letters (FG mask > Title > BG)",
+      "f91_f175": "Full title & subtitle breathe cleanly over descending helicopter with melancholic marimba/bell score",
+      "f176_f210": "Soft title fade-out -> ironic whiplash cut to blunt interview punchline"
+    },
+    "ahpo_role": "Buat matte mask foreground bersih (`fg_mask.png`) di PhotoCraft Live untuk foto/frame kunci objek penghalang (tiang, lampu, siluet, gedung).",
+    "ahtor_engine_impl": "Layering Canvas2D/WebGL2 `BG Footage -> Condensed Typewriter Title -> FG Matte Mask (destination-over / alpha composite)` untuk pembuka bab organik tanpa kartu template.",
+    "priority": "P1_TINGGI"
+  },
+  {
+    "id": "ds_08_living_lower_third_mutation",
+    "name": "Color-Coded & Real-Time Mutating Interview Lower-Third",
+    "category": "ui_typography",
+    "style_bucket": "clean_documentary_hud",
+    "timestamps": [
+      "04:12.00",
+      "05:24.00",
+      "05:48.00",
+      "18:36.00",
+      "36:26.00",
+      "50:24.00-50:36.00"
+    ],
+    "layer_stack": [
+      "Accent Bar: Left vertical 8px solid color bar encoding faction (#C4161C GameStop, #1B4B8A BBBY, #686C70 Ex-BBBY)",
+      "Line 1 Strip: Fit-to-text solid white #FFFFFF rectangle with condensed uppercase bold #0A0A0A name",
+      "Line 2 Strip: Separate fit-to-text white #FFFFFF rectangle (6px gap) with medium role/stake text",
+      "State Mutation: Live color transition + text update ('Bed Bath Investor' -> 'Ex-Bed Bath Investor') synchronized to narrative beat"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "enter": "Vertical bar wipes down 6 frames -> white strips mask-wipe right 8 frames (power3.out)",
+      "hold": "Crisp high-contrast legibility over webcam/blurred/silhouette interview feeds",
+      "mutate": "At 50:30-50:36: Blue accent bar desaturates to dead gray #686C70 as label updates to 'Ex-Bed Bath Investor'"
+    },
+    "ahpo_role": "Tidak perlu aset gambar; cukup setujui kode warna faksi di color script awal.",
+    "ahtor_engine_impl": "Komponen HTML/Canvas reusable `FactionLowerThird` dengan lebar otomatis fit-to-text, bar aksen dinamis, dan API `.mutate(newRole, newHex)` untuk momen plot-twist.",
+    "priority": "P1_TINGGI"
+  },
+  {
+    "id": "ds_09_wide_to_3d_reddit_punch",
+    "name": "Wide-to-3D Tilted UI Match-Punch + Shallow Lens DOF",
+    "category": "evidence_reveal",
+    "style_bucket": "digital_forensics",
+    "timestamps": [
+      "00:00.24-00:04.96",
+      "00:45.00-00:48.50",
+      "01:29.00-01:31.50",
+      "03:55.00"
+    ],
+    "layer_stack": [
+      "UI Plane: Authentic Reddit/X dark (#0E1113) or light (#F6F7F8) post rendered crisp at 2x-4x resolution",
+      "3D Camera: Hard match-punch from flat wide -> tilted 3D close-up (rotateY +14deg, rotateX -6deg)",
+      "Optics: Progressive focal-plane DOF blurring right/top/bottom edges while headline stays razor sharp",
+      "Motion: Continuous 2-4% slow camera orbit/push-in during entire hold (98% live camera)",
+      "Post-Grade: Subtle dark vignette + 0.6px CA + gentle bloom on white dark-mode text"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f05": "6 frames black anticipation + crystalline sonar chime",
+      "f06_f18": "13 frames wide UI establishing context",
+      "f19_f20": "Hard match-punch cut to 3D tilted close-up locked to sub-boom 0.80s",
+      "f21_f124": "4.1s continuous subtle 3D push-in + yaw drift while narration/quote plays"
+    },
+    "ahpo_role": "Sediakan ikon subreddit/avatar/logo platform akurat.",
+    "ahtor_engine_impl": "Render komponen UI sosial (Reddit/X/forum) sebagai DOM/SVG tajam di atas Three.js plane atau WebGL2 tilt-shift DOF pass (hindari screenshot buram!).",
+    "priority": "P0_WAJIB"
+  },
+  {
+    "id": "ds_10_eye_locked_headline_montage",
+    "name": "Eye-Locked Match-Cut Headline Montage with Color-Coded Boxes",
+    "category": "montage_transition",
+    "style_bucket": "vox_investigative",
+    "timestamps": [
+      "00:54.04-00:56.44"
+    ],
+    "layer_stack": [
+      "Headline Plates: 5 consecutive real news layouts aligned so target phrase ('meme king') occupies identical screen coordinate (x~38%, y~25%)",
+      "Highlight Boxes: Semantic inverted color blocks (navy #141B5C, teal #2CB89B, crimson #C81D25, highlighter yellow #F7E328)",
+      "Transitions: 2-4 frame horizontal whip-pan blur between different topics; 0-frame hard eye-locked cuts on repeating motif ('meme king')"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "whip_1": "f26-f28 (4f) whip-pan right -> f30-f44 (16f) navy 'Ryan Cohen' box hold",
+      "whip_2": "f46-f50 (5f) whip-pan right -> f52-f58 (8f) teal 'GameStop CEO' box hold",
+      "lock_1": "f62-f66 (6f) crimson 'meme king' at center-eye anchor",
+      "lock_2": "f68-f72 (6f) blush 'meme King' at exact same pixel anchor",
+      "lock_3": "f74-f84 (12f) yellow 'meme king' at exact same pixel anchor -> f86 whip-pan out"
+    },
+    "ahpo_role": "Kumpulkan 4-5 sumber berita berbeda dengan judul terverifikasi.",
+    "ahtor_engine_impl": "Hitung bounding-box kata kunci tiap artikel secara otomatis lalu auto-align kamera (offset X/Y) agar kata kunci terkunci presisi di titik mata yang sama saat hard-cut; tambah 2-frame whip shader di antara kelompok topik.",
+    "priority": "P1_TINGGI"
+  },
+  {
+    "id": "ds_11_diegetic_macos_zoom_stage",
+    "name": "Diegetic macOS Desktop, Browser Pop-Open & Active-Speaker Zoom Frame",
+    "category": "framing_device",
+    "style_bucket": "desktop_documentary",
+    "timestamps": [
+      "00:05.00-00:16.80",
+      "00:42.48-00:44.90",
+      "01:08.00-01:13.50",
+      "01:57.00-01:59.50"
+    ],
+    "layer_stack": [
+      "BG: Vivid abstract desktop wallpaper (magenta/blue/amber) slightly softened",
+      "Chrome: Dark Zoom window or Safari browser with macOS traffic lights & deep ambient drop shadow",
+      "Active Border: Glowing Zoom green active-speaker outline (#2EB845, 3-4px + soft 8px outer glow) on tilted 3D plane",
+      "Identity Protection: Coarse mosaic pixelation on face or warm backlit hoodie silhouette for anonymous sources",
+      "Optics: Edge blur over bottom Zoom toolbar icons so UI chrome never steals eye focus"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "browser_pop": "f72 (60% scale, 0.55 alpha) -> f74 (92%) -> f76 (100% settle) in 6 frames (0.24s) -> cursor clicks URL bar -> types URL with key-clack SFX",
+      "zoom_push": "2.24s wide 2-shot -> snap zoom into left interviewee leaving 8% red wallpaper strip on far left as diegetic frame cue"
+    },
+    "ahpo_role": "Desain wallpaper desktop kustom non-hak-cipta bernuansa warna studio (hindari copy wallpaper Apple persis jika butuh orisinalitas).",
+    "ahtor_engine_impl": "Bangun komponen window frame macOS/browser/call sebagai HTML/SVG bersih di 3D stage dengan animasi pop-open `back.out(1.2)` 6 frame, typing URL engine, dan active-speaker glow border.",
+    "priority": "P1_TINGGI"
+  },
+  {
+    "id": "ds_12_multiplane_parallax_photo_type",
+    "name": "Multi-Plane 3D Photo Parallax + Condensed Typewriter Label",
+    "category": "photo_animation",
+    "style_bucket": "foto_jadi_ruang",
+    "timestamps": [
+      "04:34.38-04:36.94",
+      "08:26.00-08:28.00",
+      "63:14.00-63:19.00"
+    ],
+    "layer_stack": [
+      "BG Plane: Full inpainted original background (ocean window / glowing halo studio wall)",
+      "MG Plane: Midground framing element (curtain / desk) moving at 1.25-1.3x parallax ratio",
+      "Hero Cutout: Clean feathered subject cutout (Ryan Cohen + dog / satirical collage) on forward Z-plane",
+      "Typography: Condensed uppercase light white typewriter text ('GAMESTOP CHAIRMAN') with wide tracking",
+      "FG Texture: Subtle floating dust specks / fine horizontal LCD scanlines (on satirical portrait)"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "f00_f20": "Date intertitle 'MARCH 6TH / 2022' on black void",
+      "f22_f46": "Hard cut to parallax photo; text types char-by-char over 24 frames (0.96s) while curtain & subject separate in Z-depth",
+      "f47_f86": "Continuous 4% slow camera dolly-in with drifting dust specks"
+    },
+    "ahpo_role": "Wajib `hapus_bg` subjek bersih + inpaint penuh latar belakang asli (`bg_full.png`) + pisah foreground/midground + komposisi kolase editorial bila ada.",
+    "ahtor_engine_impl": "Terapkan formula studio `Foto Jadi Ruang` (Three.js multi-plane / depth mesh + Kombo Peek-Over & Masked Wireframe Outline bila teks di belakang subjek agar 100% terbaca sesuai `foto-jadi-ruang-terbaca.md`).",
+    "priority": "P1_TINGGI"
+  },
+  {
+    "id": "ds_13_dual_format_aspect_and_sub_code",
+    "name": "CinemaScope-to-16:9 Narrative Opening & Dual-Color Subtitle System",
+    "category": "editorial_architecture",
+    "style_bucket": "longform_documentary",
+    "timestamps": [
+      "00:00.00-02:14.90",
+      "02:15.00-64:59.14"
+    ],
+    "layer_stack": [
+      "Cold Open Mask (00:00-02:14): Top/bottom 72px black bars (2.35:1 CinemaScope) housing zero-obstruction subtitles",
+      "Main Film Frame (02:15-64:59): Full 16:9 canvas maximizing space for SEC documents, Reddit threads, and 3D charts",
+      "Subtitle Code A: Interviewee quote = Amber-gold italic (#F0A820)",
+      "Subtitle Code B: Host/Narrator = Crisp white upright (#FFFFFF)"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "cold_open": "00:00-02:14 locked to 2.35:1 trailer aspect ratio creating prestige cinema hook",
+      "transition": "02:15 opens cleanly to full 16:9 for sponsor and entire 62-minute main documentary"
+    },
+    "ahpo_role": "Pastikan komposisi keyframe intro aman di safe-zone 2.35:1 bila memakai Cold Open letterbox.",
+    "ahtor_engine_impl": "Opsional untuk film investigasi panjang: letterbox 2.35:1 khusus Cold Open/RNC Intro lalu buka ke 16:9 penuh di Bab 1; terapkan dual-color styling khusus untuk kutipan narasumber (ingat caption penuh film tetap berupa file SRT terpisah sesuai aturan `studio-global`, burned-in hanya untuk kutipan bahasa asing/narasumber penting!).",
+    "priority": "P2_OPSIONAL"
+  },
+  {
+    "id": "ds_14_silence_drop_longform_mix",
+    "name": "Strategic Silence Drops (< -48 dB) & Fatigue-Free -16 LUFS Long-Form Mix",
+    "category": "sound_design",
+    "style_bucket": "investigative_audio_architecture",
+    "timestamps": [
+      "00:04.90-00:05.30",
+      "00:11.20-00:11.50",
+      "01:04.40-01:04.70",
+      "02:10.60-02:11.90"
+    ],
+    "layer_stack": [
+      "VO Stem: Calm warm baritone narration (no yelling/exaggeration), dominant 300-3000 Hz clarity",
+      "Music Bed: Adaptive 4-tier score (minimalist piano -> sub-bass tension drone -> driving pluck arpeggio for charts -> eerie drone/marimba for tragedy), high-shelf tamed (4-8 kHz median 0.1 dB)",
+      "Silence Gates: 0.3-1.3s digital silence drops cutting bed completely before major twists and after Title Slam",
+      "Tactile SFX: Calibrated sub-booms (locked to whip-pans), mechanical key clacks, slot-reel clicks, tonal shimmer on 400% surge — zero cartoon bells/pings"
+    ],
+    "recipe_frames": {
+      "fps": 25,
+      "pre_twist_silence": "Cut music bed to < -48 dB for 8-10 frames (0.32-0.40s) right before key reveal ('But then...')",
+      "post_title_silence": "After Title Slam boom reverb decays, hold 32 frames (1.3s) of near-total silence before resuming narration",
+      "loudness_target": "Master at -16.3 LUFS / LRA 4.9 LU (zero ear fatigue over 65 minutes)"
+    },
+    "ahpo_role": "Tidak terlibat (murni pipeline audio Ahtor).",
+    "ahtor_engine_impl": "Programkan envelope ducking & silence-gate otomatis di `mix.py` (`tools/studio/sfx_probe.py`), gunakan VO ElevenLabs `eleven_v4` tenang/profesional (`vo-tag-profesional.md`), bed bab -5 dB lebih tenang dari intro, dan SFX non-tonal (patuh `no-ting-sfx.md` & `impulse-hold-no-dar-der-dor.md`).",
+    "priority": "P0_WAJIB"
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "mm_yt_01_volumetric_metallic_logo_ignition",
+    "name": "Volumetric Brushed Metallic 3D Logo + Crimson Color Ignition",
+    "category": "3d_logo_reveal",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:01.87-00:03.60", "36:56-36:59"],
+    "layer_stack": [
+      "L1: Obsidian void (#040404)",
+      "L2: Diagonal volumetric god-ray beam & slow-drifting smoke from top-right (~38 deg)",
+      "L3: 3D extruded logo with dark matte charcoal face (#222222) and 1.5px razor specular bevel rim (#FFFFFF)",
+      "L4: Emissive crimson color-shift light ramp (#D81218) across bevel & mist",
+      "L5: Floating micro bokeh dust orbs + slow camera dolly-in",
+      "L6: Controlled bloom (1.2% halo) + 2.35:1 Cinemascope letterbox bars (Cold Open)"
+    ],
+    "recipe_frames": "f12 (+0.40s): 2-frame +2EV white exposure flash bridge; f14-f22 (+0.47-0.73s): dark void with moving thin specular rim glint; f24-f56 (+0.80-1.87s): volumetric white-grey fog sweeps top-right to center while camera slowly dollies 1.00->1.07x; f58-f64 (+1.93-2.13s): 6-frame (0.20s) color ignition shifting light & mist from silver to deep crimson; f66 (+2.20s): whip-tilt motion-blurred handoff into next 3D plane.",
+    "ahpo_role": "Menyediakan SVG vektor logo/simbol super bersih dan opsional peta roughness brushed-metal atau PNG bokeh dust overlay.",
+    "ahtor_engine_impl": "Three.js ExtrudeGeometry (bevelEnabled, bevelThickness: 0.04, bevelSize: 0.025) + MeshPhysicalMaterial (color #1e1e1e, metalness 0.85, roughness 0.48) + moving SpotLight & volumetric fBM fog shader plane + GSAP color tween dari #ffffff ke warna aksen film + single-pass WebGL2 bloom.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_02_crumpled_paper_ink_rip",
+    "name": "Stop-Motion Crumpled Paper + Diagonal Liquid Ink/Torn-Paper Rip Transition",
+    "category": "organic_transition",
+    "style_bucket": "mixed_media_3d",
+    "timestamps": ["00:06.60-00:08.40", "01:43.40-01:43.70"],
+    "layer_stack": [
+      "L1: Incoming dark 3D scene (hidden behind tear)",
+      "L2: Outgoing 3D tilted webpage/document plane",
+      "L3: 12fps stepped crumpled-paper displacement map distorting outgoing surface",
+      "L4: Diagonal expanding crimson/black torn-paper & ink-bleed alpha matte",
+      "L5: Inner crimson edge glow along tear seam + synchronized paper-rip SFX"
+    ],
+    "recipe_frames": "f72 (+2.40s): outgoing webpage suddenly acquires 12fps crumpled-paper warp while a 15%-width diagonal crimson-black fissure opens top-left to bottom-right; f78-f96 (+2.60-3.20s): fissure widens organically (40% -> 70%) with jagged paper/ink edges; f102-f117 (+3.40-3.90s): tear consumes >90% of frame into deep crimson-black void, camera dives straight through the black tear into next 3D scene.",
+    "ahpo_role": "Membuat/mengekspor seamless crumpled-paper height/normal texture 2K dan high-contrast organic torn-paper/ink-bleed alpha matte dari PhotoCraft.",
+    "ahtor_engine_impl": "WebGL2 fragment shader menggabungkan stepped-time (floor(t*12)/12) UV displacement memakai paper heightmap + thresholded fBM/texture luma matte wipe yang melebar diagonal, disertai sub-drop & tactile paper-rip SFX.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_03_radial_surreal_vortex_pullback",
+    "name": "Radial 3D Surreal Object Vortex + Snap Z-Axis Pullback",
+    "category": "3d_metaphor_stage",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:08.50-00:13.70", "38:08-38:28"],
+    "layer_stack": [
+      "L1: Deep black void with pulsing radial crimson nebula glow",
+      "L2: 2-3 concentric rings of 2.5D/3D surreal vector/photo symbols (blinking eyes) rotating slowly around Z",
+      "L3: Center hero 3D frosted crimson glass emblem with moving specular sheen",
+      "L4: Curved 3D foreground sprites (flying dollar bills) crossing in front of center emblem for true Z-occlusion",
+      "L5: Radial zoom motion blur at frame edges + shallow DOF on extreme FG objects"
+    ],
+    "recipe_frames": "f00-f18 (+0.00-0.60s): 3D glass emblem rotates on Y out of darkness as specular highlight sweeps right-to-left; f27-f63 (+0.90-2.10s): concentric eye rings bloom outward from behind emblem and open eyelids; f81->f84 (+2.70->2.80s): <=3-frame snap Z-axis camera pullback on VO beat + cinematic sub-boom; f87-f117 (+2.90-3.90s): 3rd outer ring + curved flying dollar bills swirl past foreground with strong radial blur.",
+    "ahpo_role": "Menyiapkan cutout uang/ikon/simbol high-contrast beresolusi tinggi dan tekstur frosted acrylic/grunge untuk hero emblem.",
+    "ahtor_engine_impl": "Three.js InstancedMesh (bent plane geometry untuk lembaran melengkung) berorbit dalam koordinat polar + kamera GSAP snap Z-dolly (`power4.out`, 0.10s) memicu radial blur uniform di post-FX shader + cash-flutter & boom SFX.",
+    "priority": "P1"
+  },
+  {
+    "id": "mm_yt_04_multi_plane_rimlit_parallax",
+    "name": "Multi-Plane Z-Parallax High-Contrast Cutout Portraits + Directional Rim Light & Volumetric Mist",
+    "category": "photo_to_3d_space",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:13.70-00:17.20", "00:22.00-00:24.50", "37:12-37:28"],
+    "layer_stack": [
+      "L1: Obsidian dark BG (#050101) with animated crimson backlight pulse",
+      "L2: Far-Z background cutout subjects (Z=-2) washed in atmospheric fog & soft blur",
+      "L3: Midground cutout subjects (Z=-1) with subtle haze separation",
+      "L4: Volumetric fog plane sandwiched between Z=-1 and Z=0",
+      "L5: Hero focus cutout subject (Z=0, razor sharp) with high-contrast matte B&W face + intense 2-4px directional accent rim light on hair/shoulders",
+      "L6: Extreme foreground out-of-focus bokeh cutouts (Z=+2, heavy Gaussian DOF blur) + additive electric/ember particle streaks"
+    ],
+    "recipe_frames": "f15 (+0.50s): cut to pure silhouette rim-lit cutouts against rising bright crimson BG; f18-f39 (+0.60-1.30s): hold mysterious silhouettes for 0.70s; f42-f69 (+1.40-2.30s): front-fill exposure lifts faces into split-tone B&W while additive red lightning/energy arc sweeps across horizontally (f48-f63); f72-f117 (+2.40-3.90s): continuous slow Z-camera push separates 3-5 Z-planes with unmistakable depth parallax + 1-beat BG flash at f96.",
+    "ahpo_role": "KUNCI UTAMA AHPO: hapus_bg presisi (detail rambut utuh), konversi ke high-contrast matte B&W split-tone, lukis directional rim light & glow kontur per subjek (sesuai aksen film kita), ekspor PNG transparan per orang + BG penuh asli untuk Foto Jadi Ruang.",
+    "ahtor_engine_impl": "Three.js multi-plane Sprite/PlaneGeometry di Z = [-3.0, -1.5, 0.0, +1.8], pasang fBM volumetric mist planes di antara Z-layer, pre-blur atau shader DOF terikat jarak fokus Z=0, animasi exposure lift + slow camera dolly + micro Perlin camera drift.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_05_3d_laptop_screen_dive_evolution",
+    "name": "3D Atmospheric Laptop Screen Dive + Rapid UI Evolution Montage",
+    "category": "portal_dive_transition",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:17.40-00:21.40", "39:02-39:08"],
+    "layer_stack": [
+      "L1: Dark crimson volumetric room with glowing red floor reflection",
+      "L2: 3D dark laptop chassis silhouette with backlit emissive screen plane",
+      "L3: Swapping retro UI textures inside laptop screen (2005 -> 2007 -> 2008 -> 2009)",
+      "L4: Corner dark vignette + subtle crimson edge spill matching ambient light",
+      "L5: 2-3 frame directional motion blur during rapid UI era swaps"
+    ],
+    "recipe_frames": "f00-f12 (+0.00-0.40s): volumetric red floor light clears darkness; f15-f51 (+0.50-1.70s): continuous smooth camera dolly-in toward glowing 3D laptop showing 2005 homepage; f54 (+1.80s): screen swaps to 2007 UI mid-dolly; f72 (+2.40s): laptop bezel exits frame, UI fills 100% viewport; f87/f96/f105/f114: 0.4-0.6s rapid evolution montage of UI eras bridged by subtle blur.",
+    "ahpo_role": "Kurasi dan bersihkan aset screenshot/rekonstruksi UI lintas era (atau mockup layar crisp) agar kontras dan rasio aspeknya konsisten.",
+    "ahtor_engine_impl": "Three.js procedural minimal 3D laptop mesh (matte body + emissive screen CanvasTexture) di atas reflective dark floor plane; kamera GSAP dolly terus-menerus hingga FOV mengunci 100% bidang layar lalu tukar texture/HTML layer per 0.45s sinkron beat.",
+    "priority": "P1"
+  },
+  {
+    "id": "mm_yt_06_volumetric_fire_wipe_to_3d_title",
+    "name": "Volumetric Wall-of-Fire Wipe -> Staggered Left-to-Right 3D Title Ignition",
+    "category": "hero_title_reveal",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:29.80-00:37.00"],
+    "layer_stack": [
+      "L1: Outgoing burning scene (switched invisibly at 100% fire fill)",
+      "L2: Incoming dark crimson void + diagonal white volumetric spotlight cone from top-right",
+      "L3: Giant frosted crimson glass emblem behind typography",
+      "L4: Tier-1 brushed silver metallic title (THE INSANE HISTORY) with 1px white bevel",
+      "L5: Tier-2 ultra-heavy smoked red glass beveled title (OF YOUTUBE, 2.3x scale) with 2px glowing rim",
+      "L6: Full-width opaque fire-wall stock/shader wipe rising bottom-to-top then dissipating into embers"
+    ],
+    "recipe_frames": "f18-f63 (00:30.40-00:31.90): horizontal wall of fire rises bottom-to-top (20% -> 65% -> 100% opaque screen coverage); f63-f96 (00:31.90-00:33.00): full flame hides scene swap; f99-f12 (00:33.10-00:33.90): flames break into embers revealing frosted glass badge + glowing Tier-1 title; f30-f50 (00:34.50-00:35.17): Tier-2 letters ignite left-to-right synced exact to VO phrase ('of YouTube') + massive sub-boom & brass braam; 37.0-41.9s: long reverb tail into 1.2s true digital silence.",
+    "ahpo_role": "Siapkan elemen glass/grime texture atau overlay partikel bara/asap berkualitas tinggi (pastikan bebas watermark!).",
+    "ahtor_engine_impl": "WebGL2 procedural fire/smoke wipe shader (atau curated clean fire alpha footage) + Three.js 3D beveled title dengan animasi clip/emissive gradient sweep kiri-ke-kanan dikunci ke timestamp words_edit.json + loud sub-boom -> silence vacuum.",
+    "priority": "P1"
+  },
+  {
+    "id": "mm_yt_07_unified_chapter_portal_card",
+    "name": "Unified Chapter Title Card: Silence Vacuum -> Radial Core Burst -> Silhouette-to-Silver Light Sweep",
+    "category": "chapter_portal",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["00:41.90-00:50.20", "03:44-03:51", "07:44-07:51", "11:04-11:11", "14:56-15:03", "19:20-19:27", "24:08-24:15", "28:56-29:03", "33:20-33:27", "36:07-36:15"],
+    "layer_stack": [
+      "L1: Pure black void (#050001)",
+      "L2: 4 diagonal intersecting frosted glass/beam planes forming a diamond aperture (<>)",
+      "L3: Depth-blurred glowing red icon silhouette anchored center",
+      "L4: Overline (CHAPTER N) + Ultra-heavy ALL-CAPS title transitioning from dark silhouette to directional silver-white metallic gradient with 1.5px rim & soft bloom",
+      "L5: Slow continuous Z-pullback camera + pure percussion/taiko stinger (NO VO)"
+    ],
+    "recipe_frames": "f00-f14 (+0.00-0.47s): black screen + 0.9-1.2s true digital silence (<-48dB); f16-f24 (+0.53-0.80s): 8-frame radial play-triangle zoom-out burst locks center on beat 1; f26-f34 (+0.87-1.13s): pullback exposes glowing badge while title appears as dark silhouette in front of white hotspot; f34-f58 (+1.13-1.93s): 0.80s left-to-right metallic light-sweep illuminates every letter while diagonal crimson glass planes drift outward; f60-end: 5-6s slow smooth pullback -> fade to black + 0.9s silence before chapter narration begins.",
+    "ahpo_role": "Merancang motif arsitektur bingkai tematik unik untuk setiap film (bukan menyalin diagonal merah Magnates; patuhi portal-no-qr.md & dark-first theme-native portal).",
+    "ahtor_engine_impl": "Reusable module di `kit/portal.js`: WebGL/CSS 3D layered geometric glass planes + SVG/Canvas text memakai animated linear-gradient mask & light-sweep shader dari gelap silhouette ke metallic terang + taiko/percussion stinger terisolasi di antara dua jendela silence.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_08_magnifying_glass_portal_dive",
+    "name": "Editorial Magnifying Glass Lens Portal + Progressive BG Blur/Desaturate Dive",
+    "category": "portal_dive_transition",
+    "style_bucket": "editorial_paper_filmstrip",
+    "timestamps": ["00:53.50-00:56.63", "01:40.00-01:43.40"],
+    "layer_stack": [
+      "L1: Outgoing textured/patterned editorial scene (progressively blurs 0->18px and desaturates 100%->0%)",
+      "L2: Circular clipped portal window displaying crisp full-color incoming footage/photo",
+      "L3: Subtle lens glass sheen & drop shadow cast onto blurred background",
+      "L4: 2.5D Magnifying glass vector rim & handle moving to lock target then scaling exponentially past camera"
+    ],
+    "recipe_frames": "f00-f24 (+0.00-0.80s): magnifying glass slides in from bottom-left while BG smoothly blurs and drains to monochrome; f24-f60 (+0.80-2.00s): lens pans/searches across incoming PayPal HQ footage inside circular mask until brand logo locks center; f62-f90 (+2.07-3.00s): 0.93s exponential zoom-through (power3.in), white rim picks up radial/depth blur at f78-f86 and exits frame at f90 leaving incoming scene 100% full-bleed.",
+    "ahpo_role": "Memastikan foto tujuan di dalam lensa sudah ter-grade tajam dan beresolusi penuh (1080p/2K) agar tetap jernih saat zoom-through.",
+    "ahtor_engine_impl": "Canvas2D/WebGL2 dual-pass atau CSS/SVG `clip-path: circle()` tersinkron dengan vektor frame kaca pembesar; animasikan `filter: blur() saturate()` pada BG selama fase cari, lalu GSAP `scale: 1 -> 12` (`power3.in`) pada grup lensa+portal untuk seamless dive.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_09_monochrome_paper_filmstrip_board",
+    "name": "Tactile Monochrome Paper + 35mm Filmstrip Portrait Grid & Contextual Single-Accent Connectors",
+    "category": "editorial_collage_board",
+    "style_bucket": "editorial_paper_filmstrip",
+    "timestamps": ["01:03-01:10", "01:47-01:56", "02:44-02:53", "09:20-09:44", "16:40-17:00"],
+    "layer_stack": [
+      "L1: Smudged/textured matte grey paper (#D2D2D2) with strong radial dark vignette (#454545)",
+      "L2: Animated 35mm black filmstrip frames (#0E0E0E, 8 rounded white sprocket holes top/bottom)",
+      "L3: Matte-contrast B&W archival portraits/clips inside filmstrip apertures",
+      "L4: Contextual single-accent brand bars/icons (PayPal Blue #153A92 or YouTube Crimson #CC1118)",
+      "L5: Animated square-dotted connector paths (4px dash) feeding into rotating vector gear/symbol"
+    ],
+    "recipe_frames": "01:03-01:05: 3 filmstrip portraits enter staggered left-to-right (0.6s intervals) under brand header; 01:06-01:09: square-dotted lines draw downward from all three nameplates merging into a spinning gear icon; 02:44-02:59: horizontal scrolling 35mm filmstrip settles into rounded CRT mask where historical footage colorizes B&W -> full color.",
+    "ahpo_role": "Menyiapkan 2K crumpled/smudged matte paper texture + grade seragam seluruh foto arsip/tokoh ke B&W matte-contrast tinggi.",
+    "ahtor_engine_impl": "Komponen modular SVG/Canvas filmstrip dengan sprocket procedural + SVG `stroke-dashoffset` untuk dotted connectors + GSAP stagger entrance & smooth `filter: grayscale(1 -> 0)` untuk momen sejarah berubah jadi warna penuh.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_10_bespoke_reconstructed_evidence_hl",
+    "name": "Bespoke Reconstructed Newspaper / Dark-Mode Article + Real-Time Line-by-Line Highlighter Sweep",
+    "category": "evidence_typography",
+    "style_bucket": "dark_cyber_editorial",
+    "timestamps": ["00:05.10-00:06.50", "15:20-15:24", "26:08-26:18", "26:46-26:50", "36:44-36:46"],
+    "layer_stack": [
+      "L1: Textured paper (light mode) OR dark technical 3D grid #040404 (dark mode)",
+      "L2: Reconstructed HTML/vector editorial layout (crisp Serif headline, body copy, authentic byline/photo credit)",
+      "L3: Real-time line-calibrated highlighter bar (#D6CA15 multiply on light, #E61A20 solid glow on dark)",
+      "L4: 3D tilted plane perspective (rotateY/X 6-12 deg) + shallow edge DOF blur",
+      "L5: Subtle camera drift/truck-right keeping highlighted passage centered >=2.0s"
+    ],
+    "recipe_frames": "strip_13 f00-f45 (26:46.0-26:47.5): camera smoothly trucks right across dark 3D grid from timeline spine onto Guardian article; f45-f66 (26:47.5-26:48.2): crimson bar sweeps Line 1 (0.25s) then seamlessly continues across Line 2 (0.45s, total 0.70s) synchronized with marker/whoosh SFX; f66-f117 (26:48.2-26:49.9+): readable hold >1.7s with slow micro camera drift.",
+    "ahpo_role": "Verifikasi & grade foto berita asli serta logo penerbit; tidak perlu screenshot teks web mentah yang pecah.",
+    "ahtor_engine_impl": "Render artikel 100% via HTML/CSS dengan font serif tajam (Newsreader/Georgia) + grid-verified highlight spans (`transform-origin: left; scaleX(0->1)` berantai per baris) di atas Three.js/CSS3D tilted plane + subtle marker/swoosh SFX.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_11_2d_radar_to_3d_pitch_tilt_data",
+    "name": "Top-Down 2D Radar -> 3D Perspective Pitch-Tilt Floor + Stacked Physical Scale & Literal Surface Dive",
+    "category": "3d_data_visualization",
+    "style_bucket": "dark_cyber_editorial",
+    "timestamps": ["25:24-25:40"],
+    "layer_stack": [
+      "L1: Pure black technical grid void (#040404)",
+      "L2: Dual counter-rotating concentric dotted radar rings (mint/red micro icons) + 4 glowing circular nodes",
+      "L3: Procedurally stacking 3D gold coins rising vertically at center",
+      "L4: Decelerating odometer figure ($4.5 -> $6.7 BILLION) + brand logo occluded behind coin stack (real Z-depth)",
+      "L5: Sub-surface 3D red cyber tunnel waiting directly beneath the grid floor"
+    ],
+    "recipe_frames": "f00-f33 (25:26.0-25:27.1): flat top-down 2D view (pitch 0 deg) with counter-rotating rings; f36-f66 (25:27.2-25:28.2): coins populate center radially (3->12->25+); f66-f105 (25:28.2-25:29.5): 1.30s easeInOutCubic camera pitch-tilt 0->72 deg transforming 2D rings into a 3D circular stage as coin pile towers upward; f90-f117: odometer counter decelerates ($4.5->6.6->6.7B); 25:36-25:38: on VO 'beneath the surface', camera physically dives downward through the 3D grid floor into red cyber underworld.",
+    "ahpo_role": "Menyediakan SVG ikon node bersih dan tekstur koin/unit fisik jika memakai material kustom.",
+    "ahtor_engine_impl": "Three.js InstancedMesh untuk tumpukan unit fisik (koin/blok/server) di atas floor ring shaders; animasikan kamera dari orthographic/top-down pitch 0 deg ke 72 deg via GSAP `power2.inOut`, odometer text ticker, lalu Y-camera plunge menembus lantai (`y: +3 -> -12`) masuk ke ruang bawah.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_12_tilted_donut_extreme_weight_type",
+    "name": "3D Tilted Revenue Donut Chart + Extreme Thick/Thin Typographic Contrast",
+    "category": "2.5d_infographic",
+    "style_bucket": "clean_3d_infographic",
+    "timestamps": ["20:48-21:00"],
+    "layer_stack": [
+      "L1: Deep burgundy radial gradient (#2A0103 -> #5E0408)",
+      "L2: Oversized depth-blurred watermark numerals ('0', '%') floating in far-Z",
+      "L3: Rounded white pill header badge with brand icon + bold crimson title",
+      "L4: Two-tone animated stroke donut ring (#E60000 vs #FFE000) surrounding bold center '$'",
+      "L5: Extreme typographic pairing: tiny ALL-CAPS wide-tracked pill tag (+0.20em) paired with 4x Ultra-Light numeral (weight 100-200)",
+      "L6: Whole composition tilted -6 deg Z-roll + slight Y-perspective with gentle edge DOF"
+    ],
+    "recipe_frames": "20:48-20:52: pill header + center dollar badge settle on tilted crimson stage; 20:52-20:57: dual donut arcs sweep open radially while numbers count up (0%->37%->45% vs 55%) simultaneously with subtle tick/whoosh audio; 20:57-21:00: continuous subtle 3D orbit hold for clean comprehension.",
+    "ahpo_role": "Tidak wajib (100% kode vektor); Ahpo cukup menyuplai SVG logo resmi bila diperlukan.",
+    "ahtor_engine_impl": "SVG donut chart (`stroke-dasharray` / `stroke-dashoffset` terikat GSAP) + HTML CSS3D container (`perspective(1100px) rotateZ(-6deg) rotateY(8deg)`) + font pairing Ultra-Light (Inter/Montserrat 100–200) vs Bold micro-badge + far-Z blurred typography.",
+    "priority": "P1"
+  },
+  {
+    "id": "mm_yt_13_crimson_grid_silhouette_backtype",
+    "name": "Crimson 3D Perspective Floor Grid + Backlit Silhouettes + Giant Type Behind Subject",
+    "category": "3d_storytelling_stage",
+    "style_bucket": "crimson_3d_grid_silhouette",
+    "timestamps": ["05:12-05:56", "06:32-06:52", "07:20-07:32"],
+    "layer_stack": [
+      "L1: Dark crimson atmospheric void + subtle glowing red horizon fog",
+      "L2: 3D perspective floor grid (red thin lines receding to horizon)",
+      "L3: Oversized bold white kinetic typography or glowing screen placed BEHIND subjects (Z=-1)",
+      "L4: High-contrast dark human silhouettes / 3D monolith placed IN FRONT of text (Z=0) with subtle red rim spill",
+      "L5: Animated white Bezier data-transfer arcs & floating bitrate labels arching over silhouettes"
+    ],
+    "recipe_frames": "05:12-05:36: twin desk silhouettes face each other across 3D red grid while glowing white curved transfer arcs shoot files (.mp4/.mov/.avi) overhead with speed labels (29KB/S, 36KB/S); 06:32-06:48 & 07:28: giant bold white typography ('YouTube', 'GREAT') pops up behind backlit human silhouettes creating instant cinematic depth occlusion.",
+    "ahpo_role": "Menyiapkan siluet manusia/objek bersih beresolusi tinggi (PNG transparan) dengan subtle rim light di tepi bahu/kepala.",
+    "ahtor_engine_impl": "Three.js perspective GridHelper/custom shader floor + `TubeGeometry`/SVG quadratic Bezier curves dengan animated dash progress + Kombo Peek-Over / Masked Wireframe Outline (`foto-jadi-ruang-terbaca.md`) agar teks besar di belakang siluet tetap 100% terbaca!",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_14_dark_grid_corporate_network_map",
+    "name": "Dark Technical Grid Branching Timeline & Corporate Boycott Network",
+    "category": "network_timeline_viz",
+    "style_bucket": "dark_cyber_editorial",
+    "timestamps": ["26:40-26:52"],
+    "layer_stack": [
+      "L1: Obsidian dark canvas (#040404) with faint curved 1px technical grid (rgba 255,255,255,0.06)",
+      "L2: Glowing crimson horizontal timeline spine halting on date pill ('2017 February')",
+      "L3: Right-angle animated white dotted connectors with directional triangle arrowheads",
+      "L4: Crisp verified brand logos (Verizon, AT&T, McDonald's, Pepsi, P&G, Google) branching from central platform node"
+    ],
+    "recipe_frames": "26:40-26:45: crimson bar shoots left-to-right locking on '2017 February', right-angle dotted lines branch up to Verizon and down to AT&T; 26:46-26:48: camera trucks right to pair timeline directly alongside Guardian article; 26:48-26:52: camera zooms out to full dark network showing multiple Fortune-500 logos detaching along dotted paths.",
+    "ahpo_role": "Kumpulkan & normalisasi semua logo brand SVG/PNG resmi lewat Asset Hunter (pastikan white-variant bersih untuk latar gelap).",
+    "ahtor_engine_impl": "Infinite 2.5D/3D spatial canvas (Three.js Orthographic/Perspective camera atau GSAP pan/zoom SVG world) dengan grid shader, procedural right-angle Manhattan connector paths (`stroke-dashoffset`), dan smooth camera pan antar node timeline -> artikel -> network.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_15_spatial_hub_and_spoke_cross_axes",
+    "name": "Spatial Hub-and-Spoke 3D Pillar & Cross-Axes Competitor Stage",
+    "category": "spatial_camera_choreography",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["36:15-37:14"],
+    "layer_stack": [
+      "L1: Obsidian void + low crimson volumetric mist",
+      "L2: Center 3D hero emblem perched atop vertical glowing crimson pillar (permanent spatial anchor)",
+      "L3: Orthogonal glowing light-ribbon axes radiating to rival platforms (Left: Purple Twitch, Right: Pink TikTok, Top: Red Netflix)",
+      "L4: Floating 3D extruded milestones (100 MILLION SUBSCRIBERS, 2.5 BILLION ACTIVE USERS) + 3D human crowd silhouettes & fiber data curves",
+      "L5: Camera continuously pans/zooms out along each spoke into sub-scenes (Shorts UI, creator cutout) then returns to center hub"
+    ],
+    "recipe_frames": "36:15-36:22: pillar rises with PewDiePie glass medallion -> '100 MILLION' ignites -> camera pulls back for T-Series; 36:26-37:02: center YouTube hub spawns purple/pink/red orthogonal beams; camera pans right along TikTok beam -> dives into YouTube Shorts UI & headline -> pans back left to Twitch -> split-wipe to Ludwig -> returns to center hub; 37:04-37:12: hub erupts with '2.5 BILLION ACTIVE USERS' + 3D red crowd silhouettes & fountain of data curves.",
+    "ahpo_role": "Siapkan logo SVG kompetitor + cutout tokoh kunci (mis. Ludwig B&W memegang uang) untuk ujung tiap spoke.",
+    "ahtor_engine_impl": "Satu scene Three.js besar dengan `camera.position` dan `lookAt` dianimasikan oleh GSAP Timeline di sepanjang jalur X/Y/Z dari Hub `(0,0,0)` ke Spoke Kiri `(-12,0,0)`, Kanan `(+12,0,0)`, Atas `(0,+9,0)`, plus `InstancedMesh` siluet manusia & `CatmullRomCurve3` fiber lines untuk klimaks statistik.",
+    "priority": "P0"
+  },
+  {
+    "id": "mm_yt_16_word_etymology_handdrawn_callouts",
+    "name": "Word Deconstruction with Selective Dimming + Hand-Drawn Arrow Callouts",
+    "category": "kinetic_type_explainer",
+    "style_bucket": "editorial_paper_filmstrip",
+    "timestamps": ["02:21-02:30"],
+    "layer_stack": [
+      "L1: Deep crimson textured gradient backdrop (#4F0306 -> #A80A10)",
+      "L2: Clean bold centered wordmark ('YouTube')",
+      "L3: Selective opacity dimming of inactive syllable ('You' lit 100% while 'Tube' dims to 15%, then swap)",
+      "L4: Animated hand-drawn curved white SVG arrows pointing to compact explanation pill badges"
+    ],
+    "recipe_frames": "02:21-02:23: 'YouTube' centers cleanly; 02:23-02:25: 'Tube' dims to 15% while a curved hand-drawn arrow draws out from 'You' to pill 'users were showing themselves'; 02:26-02:29: illumination swaps ('You' dims, 'Tube' lights 100%) and opposite curved arrow draws to 'old analog TV sets'.",
+    "ahpo_role": "Tidak wajib (100% SVG/HTML di Ahtor).",
+    "ahtor_engine_impl": "Split-word HTML/SVG + GSAP opacity swap (0.25s) + curved SVG path animation (`stroke-dashoffset`) dengan arrowhead marker dan tactile pen/chalk stroke SFX.",
+    "priority": "P1"
+  },
+  {
+    "id": "mm_yt_17_3d_orbiting_glass_orbs_monolith",
+    "name": "3D Glossy Glass Badge Orbs Orbiting with Shallow Depth-of-Field",
+    "category": "3d_icon_showcase",
+    "style_bucket": "volumetric_dark_3d",
+    "timestamps": ["31:36-32:20", "34:56-35:36", "38:44-38:52"],
+    "layer_stack": [
+      "L1: Dark crimson atmospheric fog void",
+      "L2: Multiple 3D circular glossy red/dark-glass orbs containing crisp white minimalist icons/text",
+      "L3: Subtle specular highlight arc on upper-left rim of each orb",
+      "L4: Shallow DOF keeping center/front orb razor sharp while outer/background orbs soften gracefully"
+    ],
+    "recipe_frames": "31:36-31:52: row of 5 glossy crimson orbs drifts in Z-depth; camera racks focus & pushes into center orb ('KIDS CHANNEL' -> '#@$%!') while background orbs blur; 32:08-32:16: alert '!' orbs scatter in 3D space around a rotating dark 3D monolith under headline 'INCREASINGLY NEGATIVE'.",
+    "ahpo_role": "Menyiapkan set ikon SVG bersih bertema konsisten.",
+    "ahtor_engine_impl": "Three.js `SphereGeometry` atau `CylinderGeometry` koin-kaca (`MeshPhysicalMaterial`, clearcoat 1.0, roughness 0.15) dengan decal CanvasTexture ikon + animated `focusDistance` DOF shader (atau CSS/Canvas per-Z blur) + gentle sinusoidal float.",
+    "priority": "P2"
+  },
+  {
+    "id": "mm_yt_18_audio_silence_dynamic_architecture",
+    "name": "Audio-First Dynamic Architecture: Digital Silence Vacuum + Epic-to-Calm Bed Switching + Velocity Optics",
+    "category": "audio_pacing_system",
+    "style_bucket": "cross_chapter_system",
+    "timestamps": ["00:37.0-00:42.1", "00:50.2-00:51.2", "01:34.3-01:34.6", "25:36-25:38"],
+    "layer_stack": [
+      "L1: Calm sparse piano/ambient synth pad inside chapter bodies (-22 to -26 dB under VO)",
+      "L2: Epic orchestral/brass score reserved ONLY for Cold Open (0-37s) & Grand Climax (Ch10)",
+      "L3: Isolated taiko/percussion stinger for Chapter Portal Cards (NO VO)",
+      "L4: Non-tonal tactile SFX locked 1:1 to physical visual actions (paper rip, marker squeak, coin clink, whoosh, sub-boom)",
+      "L5: 0.9-1.2s True Digital Silence (<-48 dB) immediately before Chapter Portal impact & chapter opening",
+      "L6: Velocity-coupled optical post-FX (RGB split 0.1px at rest -> 1.9px during fast camera whip/pullback)"
+    ],
+    "recipe_frames": "00:37.0-00:40.7: cinematic reverb tail decays smoothly over black; 00:40.7-00:41.9: 1.2s true digital silence; 00:42.1: Chapter 1 taiko bursts from absolute zero; 00:50.2-00:51.1: 0.9s silence washes palette; 00:51.2: calm minimalist piano bed enters gently beneath calm authoritative VO; overall mastered to -14.0 LUFS / LRA 4.2 LU.",
+    "ahpo_role": "Tidak ada (domain penuh Ahtor + audio mixer).",
+    "ahtor_engine_impl": "Terapkan di mixer Python/FFmpeg studio (`tools/studio/sfx_probe.py` + two-pass loudnorm `-14 LUFS`): wajib sisipkan digital silence 0.8–1.1s sebelum Chapter Portal, pisahkan stem score intro vs calm bed bab (`chapter-music-calm-quiet.md`), pakai non-tonal tactile SFX saja (`no-ting-sfx.md`), dan hubungkan RGB chromatic aberration shader ke besaran kecepatan kamera per frame (`abs(camVel)`).",
+    "priority": "P0"
+  }
+]

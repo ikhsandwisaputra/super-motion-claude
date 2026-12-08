@@ -1,0 +1,482 @@
+[
+  {
+    "id": "openai-01-cold-open-desat-vhs-drop",
+    "name": "Cold Open Kinetic Subtitle + Progressive Desaturation + 5-Frame VHS Static Drop",
+    "category": "opening_hook",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "00:00.0-00:10.5"
+    ],
+    "layer_stack": [
+      "BG: Archival Bloomberg interview footage (Emily Chang & Sam Altman) with progressive scale push-in (+8% total) and dark edge vignette",
+      "Midground Type: Clean white bold sans-serif kinetic typography placed directly in the negative space between subjects (00:01-00:03), then standard black-box captions on punchline (00:05-00:06)",
+      "Color Grade Animated: Saturation ramps from ~85% down to 0% monochrome monochrome B&W across 00:06.0-00:09.0 as camera pushes tight onto Sam's face",
+      "Transition Bridge (5 frames / 0.17s): High-exposure analog VHS static noise overlay + dark horizontal tracking band + vertical sync tear (00:09.07-00:09.20)",
+      "Target Scene: Pitch-black emerald void (#020604) + centered 3D glossy OpenAI emblem fading/scaling up + thin mint 'ChatGPT' label fade-in"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_hook_logo_reveal_t0008s.jpg",
+      "f00_to_f18_00m08.40s_to_00m09.00s": "Monochrome Bloomberg close-up on Sam Altman; continuous slow linear push-in (~2% scale) while sub-bass tension drone rises",
+      "f20_to_f22_00m09.07s_to_00m09.13s": "2-frame exposure surge + semi-transparent white analog grain & horizontal scanline tear over face",
+      "f24_00m09.20s": "1-frame full opaque gray VHS static frame with heavy dark horizontal tracking band at upper-third + vertical sync offset",
+      "f26_00m09.27s": "Hard cut synced to audio sub-boom (9.17s) + hi-transient (9.18s) into pitch black void with 3D emerald OpenAI logo (~18% frame height)",
+      "f34_to_f64_00m09.53s_to_00m10.53s": "Logo smoothly pushes forward + subtle CCW rotation; 'ChatGPT' mint text fades in below logo over 20 frames (0.67s) with soft bloom"
+    },
+    "ahpo_role": "Sediakan hero 3D-rendered/beveled emblem PNG high-res (transparan, dual pass: diffuse dark frosted glass + emissive emerald rim pass #C4E9E3/#72CAB1) serta 3 frame tekstur analog VHS static noise & horizontal tracking tear PNG 1920x1080.",
+    "ahtor_engine_impl": "GSAP timeline pada video/still footage dengan CSS/WebGL2 `filter: saturate()` tween (0.85 -> 0) + `scale(1 -> 1.12)` linear slow creep; sisipkan 5-frame canvas procedural VHS static shader (noise + horizontal displaced black bar) tepat di audio onset, diikuti hard cut ke Three.js dark scene dengan PBR emblem mesh + UnrealBloomPass.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-02-3d-emblem-hex-flythrough",
+    "name": "3D Frosted-Glass Emblem + Reaching Rim-Lit Hands + Hexagonal Center Fly-Through Portal",
+    "category": "3d_transition",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "00:12.0-00:19.6",
+      "02:49.4-02:50.4",
+      "22:48.5-22:51.5"
+    ],
+    "layer_stack": [
+      "BG: Pitch dark void (#070A0C, 57% frame) + subtle volumetric emerald smoke drift (#162325)",
+      "Hero 3D Object: Translucent dark frosted/chrome OpenAI 3D knot with sharp white-mint edge bevel specular (#C4E9E3) and inner emerald refraction (#2F5153 -> #649898)",
+      "Midground Actors: 5 sculptural dark silhouetted hands reaching inward from frame perimeter with crisp Fresnel emerald rim-light & cyan electric arc glow (#3F9FAF)",
+      "Portal Interior (Revealed Inside Hex Hole): Target scene (high-contrast founder silhouettes facing each other) pre-composited inside the dark hexagonal center aperture",
+      "Post-Grade: Soft radial bloom, subtle vignette, speed-reactive chromatic aberration (0.5px idle -> 1.5px during fly-through)"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_hex_wipe_standoff_t0017s.jpg",
+      "f00_to_f08_00m17.40s_to_00m17.67s": "Hands grip around slowly rotating 3D emblem; blue-cyan electric bolts crackle across upper-right and lower-right edges",
+      "f10_to_f28_00m17.73s_to_00m18.33s": "18-frame exponential camera Z-dolly (power4.in) directly into the emblem's central hexagonal cavity; hands fling outward past frame edges by f14; glowing hexagonal bevel fills frame",
+      "f30_to_f40_00m18.40s_to_00m18.73s": "Camera passes through the hexagonal bevel ring as its inner darkness expands past viewport borders; faint rim-light contours of silhouetted profiles emerge inside the aperture at f38",
+      "f42_to_f64_00m18.80s_to_00m19.53s": "Emerald backlight fog illuminates 4 layered face profiles (Elon, Sam, founders) with subtle multi-plane X-parallax drift"
+    },
+    "ahpo_role": "Desain 3D/pseudo-3D emblem PNG berlapis (inner hex alpha transparan!) + aset silhouette tangan dark-glossy dengan emerald Fresnel rim-light + cutout profil wajah high-contrast rim-lit untuk target scene.",
+    "ahtor_engine_impl": "Three.js PerspectiveCamera dolly sepanjang sumbu Z (z: 8 -> -1.5, easing `power4.in` pada 0.6s, atau `power4.out` untuk reverse fly-out di 02:49 & 22:49) menembus ExtrudeGeometry emblem berlubang heksagon di tengah; pasang target scene di belakang plane z=-2 dengan stencil/depth reveal sehingga transisi 100% seamless tanpa hard cut. Tambahkan WebGL electric noise bolt shader + speed-linked RGB split.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-03-lightning-paper-tear-3d",
+    "name": "Diagonal Lightning Paper-Tear Split + Spark Burst Revealing 3D Floating Documents",
+    "category": "3d_transition",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "00:23.2-00:27.6"
+    ],
+    "layer_stack": [
+      "BG (Revealed Layer): Deep starry/spark void + 3D tilted floating paper sheets stamped 'NON-PROFIT ORGANIZATION' illuminated by cool blue-white rim light",
+      "Foreground Split Subject: Emerald-graded portrait of Sam Altman sliced diagonally into upper and lower halves via jagged displaced alpha mask",
+      "Tear Edge Glow: High-intensity white-blue electric jagged stroke (Turbulent Displace + multi-pass additive blue glow #60A5FA -> #FFFFFF) running along both separated edges",
+      "Particles: Additive blue-white bokeh sparks & embers bursting outward from the expanding fissure",
+      "Exit Payoff (00:27): Shatter/fragment particle explosion destroying the floating paper sheets"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_lightning_tear_docs_t0023s.jpg",
+      "f00_to_f14_00m23.20s_to_00m23.67s": "Sam Altman portrait held in dense emerald haze (#1BC7A2) with soft forehead glow and slow drift",
+      "f16_to_f18_00m23.73s_to_00m23.80s": "Cold electric blue-white light flare sweeps in from left frame edge, shifting color temperature abruptly from emerald to icy cyan-blue",
+      "f20_to_f26_00m23.87s_to_00m24.07s": "Jagged diagonal fissure flashes across Sam's face (left-center to bottom-right) with white-hot core and blue spark bloom",
+      "f28_to_f54_00m24.13s_to_00m25.00s": "Upper and lower portrait halves pull apart vertically/diagonally along eased curve while bright blue embers stream from the widening dark gap",
+      "f46_to_f64_00m24.73s_to_00m25.33s": "3D floating 'NON-PROFIT ORGANIZATION' document stack drifts upward into view inside the opened space as torn face halves exit top/bottom edges"
+    },
+    "ahpo_role": "Siapkan portrait subjek yang di-grade emerald, tekstur kertas dokumen crisp bertuliskan headline/stempel ('NON-PROFIT ORGANIZATION'), dan opsional peta jagged tear edge PNG beresolusi tinggi.",
+    "ahtor_engine_impl": "WebGL2 / Three.js custom fragment shader pada quad portrait: potong UV sepanjang garis diagonal terdistorsi FBM/Simplex noise (`y > diag(x) + fbm(x)*amp`), pisahkan offset UV atas & bawah (`+/- splitProgress`), render additive white-blue glow tepat pada jarak `abs(dist) < edgeWidth`, sambil memicu particle emitter InstancedMesh embers dan menaikkan plane dokumen 3D di Z belakang.",
+    "priority": "P1_high_transfer"
+  },
+  {
+    "id": "openai-04-hero-title-hud-radial",
+    "name": "2-Tier Emerald Gradient-Stroke Hero Title + Symmetrical Sci-Fi Micro-HUD Radial Burst",
+    "category": "typographic_reveal",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "00:29.8-00:33.0"
+    ],
+    "layer_stack": [
+      "BG: Deep dark emerald-black (#050A07, 66% frame) with ultra-subtle dark geometric triangular facets at bottom corners",
+      "Midground Emblem: Slowly rotating 3D translucent OpenAI glass emblem centered behind typography",
+      "Micro-HUD Vector Ring: Symmetrical hairline geometric brackets, diagonal rays, tiny 'x' crosses, upward arrows, and 3x3px squares expanding radially (opacity ~65%, #AFE4D7)",
+      "Tier-1 Subhead: 'THE INSANE HISTORY' — Geometric Sans SemiBold ALL CAPS, wide tracking, vertical mint gradient (#6BA090 -> #AFE4D7) + crisp 1px bright edge",
+      "Tier-2 Hero Headline: 'OF OPENAI' — Geometric ExtraBold ALL CAPS, vertical gradient (#3B6154 -> #AFE4D7), sharp white-mint stroke + controlled multi-pass emerald bloom (#73C7B0)"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_main_title_brain_t0029s.jpg",
+      "f00_to_f12_00m29.80s_to_00m30.20s": "Tier-1 'THE INSANE HISTORY' wipes left-to-right per word with soft directional blur resolving into sharp glowing mint text",
+      "f26_to_f44_00m30.67s_to_00m31.27s": "18-frame rapid left-to-right per-character reveal of 'OF OPENAI' (f26 'O' -> f34 'OF' -> f38 'OF OPE' -> f42 full) with elastic bloom pop synced to audio boom at 31.07s",
+      "f42_to_f68_00m31.20s_to_00m32.07s": "Symmetrical micro-HUD hairline rays, ticks, and tiny crosses expand outward from center emblem with ease-out deceleration and settle",
+      "f80_to_f84_00m32.47s_to_00m32.60s": "Hard blue-cyan exposure flash transition synced to sub-boom (32.53s) straight into 3D holographic brain portal scene"
+    },
+    "ahpo_role": "Tentukan tipografi hero font family (Montserrat ExtraBold / Gotham Black / Plus Jakarta Sans ExtraBold) dan desain 3D emblem background atau micro-HUD SVG ring yang serasi dengan topik film.",
+    "ahtor_engine_impl": "HTML/SVG + WebGL2 bloom layer: render teks dua tingkat dengan linear-gradient fill + 1px light stroke, animasikan per-karakter (`opacity 0->1`, `filter: blur(8px->0px)`, stagger 0.04s), diikuti SVG `stroke-dashoffset` radial expansion untuk garis HUD tipis dan subtle `scale(1.03 -> 0.99)` breathing drift. Kunci rasio neon <= 1–2% area layar agar tetap mewah.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-05-meta-ui-prompt-chapter",
+    "name": "Meta-UI ChatGPT Prompt Chapter Reveal (3D Tilt + Fast Typewriter + Motion-Blur Cursor + Snap Bloom)",
+    "category": "chapter_card",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "00:48.4-00:58.0"
+    ],
+    "layer_stack": [
+      "BG: Dark charcoal radial gradient (#2A3135 center -> #16191D edges) with heavy soft vignette",
+      "Midground UI Plane (3D Tilted): Authentic dark-mode ChatGPT interface ('What can I help with?', rounded prompt pill 'Ask anything', buttons '+ / Search / Reason / ...', white circular submit button)",
+      "Interactive Elements: Vector arrow cursor with directional motion blur + blinking caret '|' + glowing typed prompt string",
+      "Reveal Title State (00:52.8+): Solid off-white sharp-cornered rectangle badge ('PART 1' in dark charcoal) stacked over clean humanist sans-serif 'Sam Altman' (#CACDCF) with wide soft white Gaussian bloom",
+      "Foreground Atmosphere: Out-of-focus 3D floating bokeh dust motes drifting across lens depth"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_meta_ui_part1_t0049s.jpg",
+      "f00_to_f16_00m49.80s_to_00m50.33s": "Camera orbits/tilts closely over left side of ChatGPT prompt pill; cursor clicks into 'Ask anything' with crisp mouse click SFX",
+      "f18_to_f46_00m50.40s_to_00m51.33s": "28-frame fast typewriter (~28 chars/sec) types 'Tell me the name of Part 1|' synced to rapid mechanical keyboard clacks; subtle white glow halo surrounds fresh text",
+      "f54_to_f56_00m51.60s_to_00m51.67s": "1-frame punch-cut to right end of prompt pill framing the white circular 'up-arrow' submit button",
+      "f58_to_f72_00m51.73s_to_00m52.20s": "Cursor whips in from left with visible directional motion-blur smear (f58-f66) and lands accurately on submit button (f72) with click press",
+      "f88_to_f90_00m52.73s_to_00m52.80s": "Instant 1-frame snap cut synced to massive orchestral brass/percussion hit (52.62s) revealing glowing 'PART 1 / Sam Altman' held for ~5s without VO before fading to black"
+    },
+    "ahpo_role": "Rancang layout UI meta-kontekstual (bisa UI prompt AI, search bar, terminal, atau dokumen sesuai topik video) dengan estetika dark-matte bersih tanpa border berisik.",
+    "ahtor_engine_impl": "HTML/CSS 3D (`perspective(900px) rotateX/rotateY`) atau Three.js CSS3DRenderer / Canvas texture di atas WebGL bokeh dust emitter; ketik karakter deterministik berbasis frame index (~1 char/frame @ 30fps) dipicu sample mechanical-key SFX, animasikan kursor SVG dengan trail/velocity blur, lalu hard-cut 1 frame ke title card dengan CSS/WebGL multi-sigma white bloom.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-06-refractive-glass-chapter-card",
+    "name": "Signature Chapter Card — Hex Fly-Out + Center-Out Refractive Frosted Glass Strip + Neon Light-Sweep",
+    "category": "chapter_card",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "02:49.4-02:58.0",
+      "04:40.0-04:48.0",
+      "06:38.0-06:44.0",
+      "11:42.0-11:48.0",
+      "13:42.0-13:48.0",
+      "19:02.0-19:08.0",
+      "21:58.0-22:04.0",
+      "26:30.0-26:36.0",
+      "34:14.0-34:20.0"
+    ],
+    "layer_stack": [
+      "BG: Pitch black (#050A07, 58% frame) with faint dark diagonal geometric background shading",
+      "Midground 3D Logo: Slowly rotating crisp 3D glossy OpenAI emblem peaking sharply above and below the central glass strip",
+      "Refractive Frosted Glass Strip: Horizontal smoked-glass rectangle (~42% frame height, #21342B tint) expanding center-outward that blurs & refracts ONLY the middle slice of the spinning 3D logo behind it",
+      "Typography: Stacked 'PART N' (smaller bold sans) + 'CHAPTER TITLE' (extra-bold geometric caps, #426A58 -> #BBEAE0 gradient + white edge + emerald bloom #72CAB1) illuminated by a left-to-right light sweep",
+      "Micro-HUD & Motion: Symmetrical hairline HUD ticks blooming outside the glass bar + 4.5s silent-VO cinematic drone hold + 1.5s fade to black"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_chapter2_glass_strip_t0169s.jpg",
+      "f00_to_f04_02m49.40s_to_02m49.53s": "Pure black breath following 3.2s audio silence drop (166.2s-169.4s)",
+      "f06_to_f24_02m49.60s_to_02m50.20s": "18-frame rapid reverse hexagonal fly-out (power4.out) pulling camera backwards out of the 3D emblem core synced to bass boom (169.58s)",
+      "f32_to_f50_02m50.47s_to_02m51.07s": "18-frame symmetrical center-out horizontal expansion of frosted refractive glass bar (2px vertical slit -> full wide strip) blurring the spinning logo beneath",
+      "f50_to_f62_02m51.07s_to_02m51.47s": "12-frame left-to-right emissive light-sweep igniting dark unlit 'ELON MUSK' & 'PART 2' letters into full mint-emerald neon bloom",
+      "f64_to_f82_02m51.53s_to_02m52.13s": "Peak bloom settles slightly; radial HUD geometry ticks blossom outward as card holds smoothly for ~4.5s over sustained dark horn drone"
+    },
+    "ahpo_role": "Desain satu hero 3D emblem brand/topik yang netral-berwibawa dan palet warna chapter signature (maks 1 hue aksen desaturasi seperti sage-emerald #72CAB1 di atas void #050A07).",
+    "ahtor_engine_impl": "Bangun komponen reusable `<ChapterPortalCard>` di Three.js/HTML-WebGL2: render 3D emblem berputar di canvas utama, lapisi tengah layar dengan horizontal strip `backdrop-filter: blur(18px) brightness(0.75)` + subtle noise refraction shader yang `scaleX(0 -> 1)` dari pusat (0.6s `expo.out`), lalu sapukan linear-gradient emissive mask (`clip-path` / brightness ramp) kiri-ke-kanan di atas teks judul.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-07-foreground-parallax-wipes",
+    "name": "Environmental Foreground Parallax Wipes (Tree Foliage, Close-Up Face Edge, Dark Pillar)",
+    "category": "3d_transition",
+    "style_bucket": "warm_scrapbook_25d",
+    "timestamps": [
+      "01:03.8-01:05.0",
+      "01:21.5-01:22.8",
+      "02:09.0-02:10.0",
+      "02:17.2-02:18.4",
+      "02:23.8-02:25.2"
+    ],
+    "layer_stack": [
+      "BG (Outgoing Scene): Warm 2.5D multi-plane diorama (e.g., Stanford golden sunset + campus + Sam back-view)",
+      "Wipe Occluder (Extreme Foreground Z): Oversized fast-moving environmental element (lush green tree canopy, silhouetted head/face edge, tropical palm trunk, wooden/dark room pillar) sliding across 100% viewport width with heavy motion blur",
+      "BG (Incoming Scene): Masked seamlessly behind the trailing edge of the foreground occluder (e.g., dark dorm room, warm ramen bedroom, full-moon island, founder hall)",
+      "Post-Grade: Matched motion blur direction + soft whoosh SFX peak at full occlusion frame"
+    ],
+    "recipe_frames": {
+      "source_sheet": "intro_sheet_02/03/04/05 (1fps verified across 5 instances)",
+      "phase_1_entry_0.00s_to_0.25s": "Camera begins lateral pan (X-axis) in outgoing 2.5D scene; foreground occluder enters frame edge at 3x-5x speed of midground subject",
+      "phase_2_occlusion_0.25s_to_0.45s": "Foreground tree/pillar/face fills >85% of viewport width; incoming scene alpha mask follows exact trailing edge of occluder",
+      "phase_3_reveal_0.45s_to_0.80s": "Occluder exits opposite frame edge while incoming scene decelerates smoothly (power3.out) along the SAME pan direction so camera momentum feels continuous"
+    },
+    "ahpo_role": "Untuk setiap scene diorama 2.5D, WAJIB ekspor 1 layer foreground occluder terpisah ber-alpha transparan (daun/pohon, pilar/dinding gelap, siluet bahu/kepala) beresolusi tinggi dengan edge bersih agar bisa dipakai sebagai natural wipe.",
+    "ahtor_engine_impl": "Di Three.js/Canvas 2.5D camera rig, letakkan plane occluder di Z paling dekat ke kamera (`z = camZ - 0.8`) dan animasikan lateral camera pan + mask wipe terikat pada posisi X occluder (`maskX = occluderRightEdge`), dilengkapi directional motion blur & bassy air-whoosh SFX tepat di frame full occlusion.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-08-shatter-corneal-zoomout",
+    "name": "Radial Voronoi Glass Shatter + Anamorphic Flare + Corneal Eye-Pupil Reflection Zoom-Out",
+    "category": "3d_transition",
+    "style_bucket": "warm_scrapbook_25d",
+    "timestamps": [
+      "01:16.2-01:22.0",
+      "19:26.0-19:30.0"
+    ],
+    "layer_stack": [
+      "BG (Outgoing): Deep teal-blue bokeh gradient with floating circular app badges (iPhone, App Store, Loopt)",
+      "Shatter Layer: Radial Voronoi/triangular glass fragments generated from the iPhone & App Store badges exploding outward in 3D space with tumbling rotation & blue specular glint",
+      "Morph Target (Center Anchor): White circular 'Loopt' logo aligned pixel-for-pixel with the circular iris/cornea of an incoming close-up human eye, blended via screen/opacity crossfade into a corneal reflection",
+      "Incoming Scene: High-contrast chiaroscuro extreme close-up of intense eyes pulling smoothly backward on Z-axis",
+      "Optical Bridge: Thin horizontal warm-gold anamorphic lens flare streaking across the eye center at peak transition (01:17.27-01:17.47)"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_eye_pupil_zoomout_t0076s.jpg",
+      "f00_to_f14_01m16.20s_to_01m16.67s": "3 circular badges float gently; subtle dark circular shadow of the eye iris fades in directly behind the center white Loopt badge starting f12",
+      "f16_to_f26_01m16.73s_to_01m17.07s": "App Store badge shatters radially at f16, followed 2 frames later by iPhone badge at f18; jagged blue shards burst outward with 3D depth separation",
+      "f28_to_f44_01m17.13s_to_01m17.67s": "Horizontal warm anamorphic lens flare flashes across f32-f38 while Loopt badge opacity drops from 100% -> 35% screen reflection inside the eye's iris as camera pulls steadily outward",
+      "f46_to_f70_01m17.73s_to_01m18.53s": "Continuous eerie Z-pullout reveals both intense eyes in dark shadows while remaining blue glass shards drift slowly downward in foreground parallax; audio drops music bed to low dread drone (77.2-80.5s)"
+    },
+    "ahpo_role": "Siapkan extreme macro portrait mata manusia chiaroscuro beresolusi tinggi (pupil bersih di titik tengah koordinat 50%/50%) dan aset logo lingkaran dengan ukuran proporsional agar center-anchor match 100%.",
+    "ahtor_engine_impl": "Three.js Voronoi/Delaunay triangle mesh splitter pada quad logo samping: saat trigger, ubah tiap segitiga menjadi partikel rigid dengan radial impulse + gravity + 3D angular velocity. Secara bersamaan, sejajarkan center UV logo hero dengan iris mata, crossfade blend mode ke `Screen` (opacity 1 -> 0.28) sambil jalankan `cam.position.z` exponential zoom-out + shader anamorphic horizontal streak.",
+    "priority": "P1_high_transfer"
+  },
+  {
+    "id": "openai-09-polaroid-chalk-annotation",
+    "name": "3D Floating Archival Polaroid Gallery + Edge Chromatic Aberration + Trim-Path Chalk Handwriting",
+    "category": "parallax_25d",
+    "style_bucket": "warm_scrapbook_25d",
+    "timestamps": [
+      "01:28.0-01:48.5",
+      "01:57.0-02:04.5",
+      "02:25.0-02:29.5",
+      "02:38.0-02:42.5"
+    ],
+    "layer_stack": [
+      "BG: Softly lit dark warm-brown studio void (#3A302F) or warm-to-teal dusk sky gradient with gentle bokeh blur",
+      "3D Photo Cards: Archival photos mounted inside thick off-white Polaroid/print frames positioned at staggered X/Z planes with subtle tilt (+/-4 deg) and drop shadow; inactive side photos fall smoothly into lens DOF blur",
+      "Optical Grade: Warm sepia/amber color grade (#614B47 / #E6C4B7) + intentional edge chromatic aberration (pink/cyan fringe at borders) + shallow radial focus around subject",
+      "Handwritten Annotations: Cream-yellow (#FAF0CA) marker/chalk script ('Sam Altman', 'Paul Graham', 'Peter Thiel', quotes) + tapered curved pointer arrows drawn progressively via trim-path stroke animation with warm peach outer glow"
+    ],
+    "recipe_frames": {
+      "source_crop_and_sheets": "deep/crop_yc_polaroid_handwriting_t0106.50s.jpg + intro_sheet_03/04",
+      "step_1_glide_01m28s_to_01m34s": "3D camera pans laterally from Sam whiteboard Polaroid to adjacent YC 2005 group Polaroid with smooth ease-in-out and rack focus between Z-depths",
+      "step_2_push_in_01m35s_to_01m41s": "Date '2005' and orange 'Y Combinator' logo pop above frame; camera pushes smoothly into full-bleed archival group photo",
+      "step_3_chalk_draw_01m42s_to_01m47s": "Over ~1.2s per callout, tapered curved arrow draws from target face upward, followed immediately by handwritten name ('Sam Altman', then 'Paul Graham') animating stroke-by-stroke at natural writing speed (~14-18 chars/sec)"
+    },
+    "ahpo_role": "Restorasi/upscale foto arsip dengan grade warm vintage konsisten (#614B47), bingkai Polaroid bertekstur halus, dan bila perlu SVG path tulisan tangan custom yang organik.",
+    "ahtor_engine_impl": "Susun galeri foto di ruang 3D Three.js/CSS3D dengan kamera null-rig (pan & rack-focus DOF berdasarkan jarak Z ke plane aktif). Untuk anotasi, gunakan SVG `<path>` dengan `stroke-dashoffset` trim-path animation + tapered `<polygon>` atau variable-width bezier stroke, diberi `drop-shadow(0 0 6px rgba(250,180,150,0.65))` + subtle RGB split post-pass.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-10-alpha-window-pullout-25d",
+    "name": "Continuous 2.5D Nested Alpha-Window Camera Pull-Out to Brick Facade + Megaphone Callouts",
+    "category": "parallax_25d",
+    "style_bucket": "warm_scrapbook_25d",
+    "timestamps": [
+      "02:29.5-02:37.5"
+    ],
+    "layer_stack": [
+      "Deepest BG (Inside Window): Full interior handshake scene (Peter Thiel & Sam Altman) kept alive/moving inside the cutout aperture",
+      "Midground Plane (Z=0): High-resolution terracotta brick & concrete office building facade PNG with ONE central window pane masked 100% transparent alpha + inner window mullion frame",
+      "Sky BG (Revealed Late): Warm orange-pink sunset sky gradient visible once camera pulls past building rooftop (02:34+)",
+      "Graphic Overlay (02:34-02:37): Semi-transparent golden-yellow conical megaphone beams shooting outward from individual windows with clean tilted white sans-serif 'SAM' labels popping in rhythmically"
+    ],
+    "recipe_frames": {
+      "source_strip": "deep/strip_window_pullout_25d_t0149s.jpg",
+      "f00_to_f06_02m29.50s_to_02m29.70s": "Interior handshake holds at full scale; soft out-of-focus vertical window mullion sweeps inward from edges as camera begins rapid reverse Z-dolly",
+      "f09_to_f33_02m29.80s_to_02m30.60s": "24-frame exponential Z-pullout (power3.out): white window sash & red-terracotta brick walls rush inward framing the handshake neatly inside a single glowing center window",
+      "f36_to_f117_02m30.70s_to_02m33.40s": "Camera continues smooth logarithmic zoom-out revealing 3x3, then 5x5, then full building grid of identical windows before sky appears at top",
+      "post_02m34s_to_02m37s": "4 yellow translucent megaphone cones spring outward from different windows staggered ~0.5s apart, each carrying bold 'SAM' callout text"
+    },
+    "ahpo_role": "Buat aset PNG fasad gedung beresolusi minimal 4K (3840x2160+) dengan 1 jendela pusat dilubangi alpha transparan + garis bevel kusen tajam agar tidak pecah saat kamera berada sangat dekat di frame awal.",
+    "ahtor_engine_impl": "Tempatkan video/diorama interior pada Z=-10 dan plane fasad 4K ber-alpha pada Z=0; animasikan `camera.position.z` secara eksponensial (`z = z0 * Math.pow(ratio, t)` — KUNCI agar kecepatan visual zoom terasa konstan alami, bukan melambat aneh seperti linear Z!). Setelah gedung muat penuh, pop-in SVG translucent wedge/cone overlays dengan `scale(0 -> 1)` dari origin jendela (`back.out(1.4)`).",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-11-elevator-door-ink-wipe",
+    "name": "Monochrome Cutout Danger Grammar — 3D Brushed-Steel Elevator Slam, Torn Paper & Liquid Ink Reveal",
+    "category": "3d_transition",
+    "style_bucket": "monochrome_danger",
+    "timestamps": [
+      "02:59.5-03:16.0",
+      "04:04.8-04:08.0",
+      "04:24.0-04:33.0"
+    ],
+    "layer_stack": [
+      "BG: Pitch black (#050505) with ultra-thin white architectural hairline grid (opacity ~12%) + floating dust motes",
+      "Subject Cutouts: High-contrast desaturated B&W photography cutouts (Elon Musk, Larry Page, Sam Altman) paired with saturated crimson danger icons/text ('terrified', glowing red padlocks, exclamation marks, full-color Google logo contrast)",
+      "Matte Reveals (02:59-03:01 & 04:24-04:31): Organic black liquid-ink brush / diagonal torn paper edge wiping across B&W portraits & bold white year typography ('2015')",
+      "Architectural Transition (04:05-04:08): Left & right brushed-steel metallic 3D elevator door panels with vertical specular gradient, horizontal panel grooves, and inner shadow edge slamming shut toward center"
+    ],
+    "recipe_frames": {
+      "source_strip_and_clip": "deep/strip_elevator_door_cut_t0244s.jpg + deep/clip_chapter2_elon_transition_t0168s.mp4",
+      "ink_reveal_02m59.5s_to_03m01.0s": "Over black architectural grid, bold white '2015' and B&W Elon portrait are unveiled via diagonal organic ink-matte sweep synced to VO 'In 2015, Elon...'",
+      "elevator_f00_to_f30_04m04.80s_to_04m05.80s": "Elon B&W cutout stands arms-crossed before Google AI logo; camera pulls back subtly revealing metallic outer elevator frame at left & right borders",
+      "elevator_f32_to_f94_04m05.87s_to_04m07.93s": "62-frame smooth ease-in-out symmetrical closure of brushed-metal elevator doors until only a 30px center slit remains at f94, closing fully for clean hard cut to Tucker Carlson footage at 04:08"
+    },
+    "ahpo_role": "Ekspor cutout tokoh B&W high-contrast (S-curve tajam, edge rambut bersih), pasangan panel pintu lift brushed-steel 2 sisi dengan specular gradient realistis, serta 2-3 tekstur torn-paper / ink-bleed alpha mask.",
+    "ahtor_engine_impl": "Untuk ink/torn-paper reveal: gunakan WebGL2 alpha luma-matte texture sweep (ink spread video/procedural noise threshold ramp) di atas layer cutout B&W. Untuk elevator door cut: dua layer HTML/Three.js `translateX(-100% -> 0%)` dan `translateX(+100% -> 0%)` dengan inner `box-shadow` dinamis yang menyempit saat kedua daun bertemu, dipicu SFX metallic slide + heavy thud.",
+    "priority": "P1_high_transfer"
+  },
+  {
+    "id": "openai-12-noir-cutout-table-sandwich",
+    "name": "Noir Cutout Portrait Sandwich (Volumetric Smoke + 2px Emerald Rim-Light + Z-Sandwiched Glow Nameplates)",
+    "category": "cutout_lighting",
+    "style_bucket": "emerald_noir_tech",
+    "timestamps": [
+      "04:55.0-05:06.0"
+    ],
+    "layer_stack": [
+      "BG: Dark blurred architectural pillars (#080A09) + soft ceiling bokeh spots",
+      "Atmosphere Mid-Back: Billowing volumetric green-tinted smoke/mist (#374B44 -> #6C8277) drifting behind and between portraits",
+      "Subject Cutouts (Z=0): High-detail masked cutouts (Elon Musk, Sam Altman, Ilya Sutskever, Greg Brockman) treated with crisp 2-3px mint-emerald rim light (#BFCFC4 / #72CAB1) along shoulders, hair, and cheek contours",
+      "Z-Sandwiched Typography (Z=+1): Bold ALL CAPS geometric nameplates ('ELON MUSK', 'SAM ALTMAN') glowing mint-emerald, selectively dimmed/brightened per active speaker and tucked BEHIND the foreground table edge",
+      "Extreme Foreground (Z=+3): Heavily out-of-focus dark textured conference table surface occupying bottom 22% of frame for instant cinematic depth"
+    ],
+    "recipe_frames": {
+      "source_crop": "deep/crop_part3_cutout_noir_t0296.00s.jpg",
+      "composition_law": "Two subjects balanced left/right (rule of thirds) facing subtly inward; active speaker's nameplate glows at 100% opacity + bloom while companion's nameplate rests at ~40% misty opacity until named",
+      "camera_motion": "Continuous slow 2.5D push-in + subtle lateral drift so blurred foreground table shifts faster than cutouts and background smoke, maintaining 89% alive-camera feel"
+    },
+    "ahpo_role": "PENTING — ini wilayah emas Ahpo: potong subjek dengan mask rambut bersih, lukis/tambahkan 2-3px directional rim-light (#9FFFD7/#72CAB1) di pinggir bahu & rambut agar cutout TIDAK terlihat seperti stiker tempelan, plus ekspor 1 PNG meja gelap foreground dengan blur DOF siap pakai.",
+    "ahtor_engine_impl": "Susun 5 Z-planes di Three.js/CSS3D (BG pillars z=-6, animated WebGL curl-noise smoke z=-3, Ahpo rim-lit cutouts z=0, glowing HTML/WebGL nameplates z=+0.5, blurred foreground table z=+2.5). Sambungkan aktif/dim opacity & bloom nameplate langsung ke timestamps VO saat nama tokoh disebut.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-13-crt-phosphor-screen-zoomout",
+    "name": "Vertical-Grill CRT Phosphor Diagram + Continuous Zoom-Out Into Silhouette Server Corridor",
+    "category": "data_viz",
+    "style_bucket": "retro_crt_terminal",
+    "timestamps": [
+      "08:16.0-09:05.0"
+    ],
+    "layer_stack": [
+      "Screen Base: Rich phosphor emerald gradient (#1BC7A2 center -> #0D7760 edges) overlaid with fine 2px vertical RGB subpixel grill lines + radial CRT edge vignette + subtle edge chromatic aberration",
+      "Diagram Graphics: Clean crisp off-white/mint (#DEE0E2) vector circuit-brain 'AGI' box connected via 4px PCB traces to 4 corner task icons + monospace typewriter caption ('Artificial General Intelligence') & scrolling ticker bar",
+      "Nested 3D Reveal (08:42-09:02): The entire CRT graphics canvas sits as an emissive texture on a giant glowing monitor wall at the far end of a dark server-rack corridor",
+      "Foreground Silhouettes (08:52+): 3 dark silhouetted founder figures standing in the corridor looking up at the blinding green screen with vertical glowing light cables ascending into dark ceiling fog"
+    ],
+    "recipe_frames": {
+      "source_crop_and_window": "deep/crop_part4_agi_crt_grid_t0504.00s.jpg + deep/win_part4_agi_crt_grid_t0500s.jpg",
+      "phase_1_diagram_08m20s_to_08m40s": "AGI chip box animates PCB lines outward via trim-path revealing 4 icons, then pans down to typewriter quote box with green border",
+      "phase_2_matrix_wall_08m42s_to_08m50s": "Camera pulls back revealing 12+ floating sub-screens flanking the central AGI diagram",
+      "phase_3_corridor_reveal_08m52s_to_09m02s": "Camera continues uninterrupted pull-out past the back of a silhouetted head (08:52) into a wide symmetrical shot of 3 silhouettes inside a dark server hallway illuminated solely by the green monitor wall"
+    },
+    "ahpo_role": "Desain ikon vektor bersih & siluet koridor server gelap dengan kabel bercahaya (atau 3D environment render dinding server) di mana area layar monitor dibiarkan kosong/hijau kunci untuk menampung kanvas dinamis Ahtor.",
+    "ahtor_engine_impl": "Render animasi diagram AGI + WebGL CRT shader (2px vertical phosphor grill `sin(uv.x * width * PI)` + barrel slight distortion + vignette) ke dalam `WebGLRenderTarget` / `CanvasTexture`, lalu tempelkan texture hidup tersebut sebagai `emissiveMap` pada mesh layar monitor raksasa di Three.js koridor 3D. Animasikan `camera.position.z` mundur mulus dari jarak screen-fill penuh ke belakang 3 siluet.",
+    "priority": "P1_high_transfer"
+  },
+  {
+    "id": "openai-14-3d-voice-waveform-ui",
+    "name": "Angled 3D Audio-Reactive Insider Voiceover Waveform Overlay",
+    "category": "evidence_ui",
+    "style_bucket": "retro_crt_terminal",
+    "timestamps": [
+      "07:02.0-07:07.0",
+      "09:12.0-09:29.0",
+      "09:50.0-10:02.0"
+    ],
+    "layer_stack": [
+      "BG: Blurred emerald CRT glow beam (#09AC96 / #10201A) or clean frosted archival paper background with subtle grain",
+      "Foreground Subject Edge: Dark shadowed B&W close-up partial face (e.g., Ilya Sutskever on left third) creating documentary intimacy",
+      "3D Tilted UI Plane: Angled floating speaker label ('Voice of Ilya Sutskever.' in clean dark-teal sans-serif + glowing white dot indicator, rotated ~+9deg Z / -15deg Y)",
+      "Live Audio Waveform: 48 symmetrical vertical white-mint bars (#A6DCD2 / #E6FFF7) expanding/contracting directly from real FFT/RMS envelope of the archival voice clip",
+      "Caption: Clean centered subtle bottom subtitle with thin dark outline"
+    ],
+    "recipe_frames": {
+      "source_crop": "deep/crop_part4_voice_waveform_ui_t0560.00s.jpg",
+      "animation_behavior": "Zero static pauses: every bar height mirrors real voice syllables at 30fps while the entire 3D UI plane drifts subtly in shallow camera parallax against the blurred emerald beam and foreground face shadow"
+    },
+    "ahpo_role": "Siapkan crop portrait B&W gelap sisi kiri (shadowed foreground cutout) dan palet mood backdrop sesuai bab (emerald beam untuk tech-ominous, warm frosted white untuk interview netral).",
+    "ahtor_engine_impl": "Ekstrak amplitudo per-frame dari file WAV/MP3 klip suara (Python librosa/numpy -> JSON array 48-bin per frame), render canvas/SVG symmetrical rounded bars dalam container CSS3D/Three.js `rotateZ(9deg) rotateY(-15deg)` dengan gentle sine camera drift. 100% deterministik dan jauh lebih elegan dari generic podcast audiogram.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-15-evidence-highlighter-triad",
+    "name": "3-Tier Documentary Evidence System (3D Dark Tweet, Pop-Out Danger Quote, Tilt-Shift DOF Paper + Yellow/Black Highlight)",
+    "category": "evidence_ui",
+    "style_bucket": "fern_3d_mannequin_thriller",
+    "timestamps": [
+      "10:24.0-10:42.0",
+      "17:26.0-17:32.0",
+      "21:44.0-21:54.0",
+      "27:20.0-27:46.0",
+      "30:22.0-30:44.0",
+      "38:16.0-38:26.0"
+    ],
+    "layer_stack": [
+      "Variant A — 3D Dark Tweet (10:32): Dark X/Twitter card (#0B0F0E, 84% frame) tilted in 3D with progressive shallow-DOF blur on far corners + translucent emerald marker strip (#0F5749/#1E6B4F) wiping left-to-right behind crisp white text",
+      "Variant B — Pop-Out Danger Quote (17:28): Full source document heavily Gaussian-blurred (12px) in dark void (#0C0C0F) while 3 key lines pop forward at 2.2x scale inside solid vivid red-orange bars (#F34E16) casting horizontal red ambient glow",
+      "Variant C — Tilt-Shift Paper Evidence (27:28 & 30:40): Crisp textured gray-white paper (#D9D9D9) with faint print moire + strong edge vignette + tilt-shift vertical DOF (top/bottom paragraphs blurred, middle 5 lines razor-sharp) + vivid yellow marker sweep (#E1D706, multiply) OR inverted black redaction highlight block (white text on pure black bar)"
+    ],
+    "recipe_frames": {
+      "source_crops": "deep/crop_part4_tweet_highlighter_t0632.00s.jpg + deep/crop_part6_red_hl_dark_t1048.00s.jpg + deep/crop_part9_article_yellow_hl_t1648.00s.jpg",
+      "sync_rule": "Highlighter bar wipes left-to-right (`scaleX 0->1` per line sequentially, 0.35-0.6s per line, ease-out) synchronized directly with the narrator speaking those exact words; camera gently glides diagonally along the reading direction so the eye tracks naturally without static holds"
+    },
+    "ahpo_role": "Sediakan template layout publikasi/artikel bersih & tekstur kertas halus (grain + faint vertical print texture) serta avatar/logo sumber berita agar tampak seperti dokumen asli bukan screenshot buram.",
+    "ahtor_engine_impl": "Bangun 3 komponen evidence terstandar di Super Motion HTML/WebGL2: (1) `Tweet3DCard` dengan CSS3D tilt + shader depth blur + staggered emerald `<mark>` width tween; (2) `PopoutDangerQuote` dengan background blur(12px) + scaled foreground orange-red bars `#F34E16` + horizontal bloom streak; (3) `PaperEvidenceDOF` dengan top/bottom gradient mask `backdrop-filter: blur(5px)` + `mix-blend-mode: multiply` highlighter `#E1D706` (atau inverted `#0A0A0A` bar) yang dikendalikan langsung dari `words_edit.json`.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-16-wireframe-fill-3d-barchart",
+    "name": "3D Perspective Wireframe-to-Fill Neon Bar Chart + Glassmorphic Quiz Pills + Competitor Light Pillars",
+    "category": "data_viz",
+    "style_bucket": "cyberpunk_glass_data",
+    "timestamps": [
+      "22:45.0-23:08.0",
+      "24:22.0-24:34.0"
+    ],
+    "layer_stack": [
+      "BG: Deep dark green-black void (#030B02 / #070807) sprinkled with subtle micro-HUD crosshairs (`[+]`), faint pixel dot-matrix grid, and drifting bokeh orbs",
+      "Quiz Pills (22:48): Dark semi-transparent speech-bubble glass pills (#131714 -> #2E372E) where the winning answer ('100k') ignites with a crisp vertical neon emerald bar (#4ADE80) on its right edge",
+      "3D Bar Chart (22:58-23:08): Angled vertical bar container drawn first via crisp 1.5px white wireframe outline, then filled upward by an emissive emerald gradient (#1EFFB0 -> #074D32) pushing the brand icon up to '100M', followed by lateral 3D pan to electric-blue comparison bar ('Facebook 4.5 YEARS')",
+      "Competitor Lineup (24:24): Horizontal row of 5 glowing brand logos each emitting a thin vertical volumetric beam (white core + brand-hue outer bloom: cyan #67E9F4, pink #F472B6, white, gold #FDE047, periwinkle) with shallow rack-focus pass across lineup"
+    ],
+    "recipe_frames": {
+      "source_strip_and_crops": "deep/strip_chatgpt_barchart_3d_t1378s.jpg + deep/crop_part8_chatgpt_quiz_ui_t1368.00s.jpg + deep/crop_part8_competitor_beams_t1464.00s.jpg",
+      "bar_f00_to_f27_22m58.20s_to_22m59.10s": "White 1.5px wireframe walls trace upward from base via trim-path while vertical axis label '2 MONTHS' fades in and ChatGPT icon appears at bottom",
+      "bar_f30_to_f54_22m59.20s_to_23m00.00s": "24-frame (0.8s power3.out) neon emerald gradient fills the bar upward, riding the ChatGPT logo to the top with intense peak bloom flash upon hitting '100M' (f51-f57)",
+      "bar_post_23m03s_to_23m07s": "Camera glides right in 3D space as an identical blue wireframe-to-fill bar rises for Facebook ('4.5 YEARS'), letting spatial motion tell the scale story"
+    },
+    "ahpo_role": "Kumpulkan vektor SVG bersih logo kompetitor/entitas dan tentukan pemetaan warna hero per brand yang harmonis di atas void gelap `#030B02`.",
+    "ahtor_engine_impl": "Three.js / Canvas2D-in-3D: gambar outline bar dengan `stroke-dashoffset` (0.9s), lalu animasikan tinggi shader fill `linear-gradient` + dynamic bloom intensity ramp saat nilai mencapai puncak; buat competitor pillars memakai additive vertical cylinder/quad shader (`exp(-abs(x)*sharpness)` white core + wider colored Gaussian halo) dengan kamera rack-focus lateral pass.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-17-board-tracker-grunge-stamp",
+    "name": "Dark-Slate Intelligence Board Lineup + Tilted Grunge Brush Stamp (FIRED/RESIGNED) + Silhouette Morph",
+    "category": "evidence_ui",
+    "style_bucket": "fern_3d_mannequin_thriller",
+    "timestamps": [
+      "28:22.0-28:35.0",
+      "29:50.0-30:18.0",
+      "31:44.0-32:02.0",
+      "33:34.0-33:38.0"
+    ],
+    "layer_stack": [
+      "BG: Deep dark petrol-slate (#0C1B23, 80% frame) overlaid with faint symmetrical HUD coordinate '+' grid markers (opacity ~12%)",
+      "Portrait Row: High-contrast B&W square headshots arranged horizontally with varying prominence scale (central active figure larger), each anchored by a crisp solid white name badge (#E6E6E7) with black sans-serif typography",
+      "Status Stamp: Slightly tilted (-3 to -4 deg) textured red grunge paint/duct-tape strip (#9F1017 / #C81018) or emerald strip ('SIGNED') wiping across the person's eyes, overlaid with rapid per-letter bold white uppercase text ('FIRED', 'RESIGNED')",
+      "Replacement State: Smooth crossfade dissolve replacing the fired headshot with a mysterious dark suited silhouette + glowing white/pink '?' icon and soft neon outline pulse + label swap ('Sam Altman' -> 'NEW CEO')"
+    ],
+    "recipe_frames": {
+      "source_strip_and_clip": "deep/strip_board_fired_newceo_t1793s.jpg + deep/crop_part9_board_resigned_t1816.00s.jpg + deep/clip_part9_coup_climax_t1794s.mp4",
+      "f12_to_f36_29m53.90s_to_29m54.70s": "24-frame (0.8s) left-to-right textured crimson marker wipe paints across Sam Altman's eyes",
+      "f39_to_f51_29m54.80s_to_29m55.20s": "12-frame (0.4s) crisp character-by-character reveal of 'FIRED' (f39 'F' -> f42 'FI' -> f45 'FIR' -> f48 'FIRE' -> f51 'FIRED') paired with subtle mechanical tick SFX",
+      "morph_29m57.5s_to_29m59.0s": "0.6s smooth crossfade into suited dark silhouette with glowing '?' over forehead and subtle pink top light halo; bottom white name tag flips cleanly to 'NEW CEO' on low bass hit"
+    },
+    "ahpo_role": "Kumpulkan & seragamkan headshot B&W tokoh-tokoh kunci (kontras & pencahayaan wajah disamakan!), buat 1 siluet misterius berjas `?` + 2 tekstur brush/duct-tape strip grunge transparan (merah & hijau).",
+    "ahtor_engine_impl": "Bangun komponen `<EntityTrackerBoard>` berbasis HTML/SVG + GSAP di atas canvas petrol-slate `#0C1B23` ber-grid `+`: tiap kartu punya kamera fokus (scale + lateral pan agar tokoh aktif selalu di tengah), mask-wipe kiri-kanan untuk tekstur grunge brush (`clip-path: inset(0 100% 0 0 -> 0 0 0 0)`), stagger per-huruf 75ms untuk teks stempel, dan opacity crossfade untuk pergantian status.",
+    "priority": "P0_core_signature"
+  },
+  {
+    "id": "openai-18-fern-mannequin-uplight-diorama",
+    "name": "Fern-Style Faceless Clay Mannequin 3D Thriller Diorama + Under-Table Crimson Uplighting",
+    "category": "3d_diorama",
+    "style_bucket": "fern_3d_mannequin_thriller",
+    "timestamps": [
+      "26:40.0-29:32.0",
+      "30:02.0-30:22.0",
+      "32:24.0-32:56.0",
+      "33:20.0-33:30.0"
+    ],
+    "layer_stack": [
+      "BG: Seamless dark infinity studio cyc gradating from deep shadow black (#0D0A0B) on left to ominous mahogany-crimson glow (#351C1C / #60474C) on right",
+      "3D Set & Actors: Minimalist matte architectural props (sleek black conference table, office chairs, floating dark monitor rings) populated by smooth-shaded faceless 3D clay mannequins in simple silhouettes/suits",
+      "Dramatic Practical Lighting: Intense warm amber-crimson uplighting (#E86B11 -> #FF3300) hidden underneath the conference table casting hot reflections onto the matte gray studio floor and sharp orange rim-lights on chair legs & figures",
+      "Floating 3D Typography: Crisp ultra-bold white uppercase headline ('THE BOARD') floating in negative space above the table + smaller pink-tinted subheadline ('HAD LOST ALL ITS LEVERAGE', #F4D8DA) with soft crimson-pink outer bloom",
+      "Crowd Variant (30:02-30:20): Multi-layered dark protest silhouettes holding warm orange-lit placards swaying in parallax depth + top-down glowing orange crowd swarm"
+    ],
+    "recipe_frames": {
+      "source_crop_and_clip": "deep/crop_part9_mannequin_boardroom_t1960.00s.jpg + deep/clip_part9_coup_climax_t1794s.mp4",
+      "camera_and_pacing": "Slow deliberate 3D dolly/orbit shots (median shot length 4.25s in Part 9 vs 2.76s in intro) letting lighting drama and minimalist staging build boardroom-thriller suspense; punctuated by hard cuts to rhythmic protest silhouettes and crisp typewriter date stamps ('SATURDAY', 'TUESDAY')"
+    },
+    "ahpo_role": "Konsep moodboard lighting & keyframe art-direction (warna floor, rasio crimson uplight vs dark negative space) atau render still/depth-map 3D diorama untuk adegan non-Three.js; untuk crowd/plakat, ekspor 3 layer siluet demonstran terpisah (front/mid/back) agar bisa di-parallax.",
+    "ahtor_engine_impl": "Di Three.js, bangun studio cyclorama gelap dengan `MeshStandardMaterial` (roughness 0.75) + low-poly stylized mannequin GLTF/procedural meshes, tempatkan 3 `RectAreaLight`/`PointLight` warna `#E86B11`/`#FF3300` tepat di bawah meja (`y = 0.25`) dengan shadow map aktif untuk under-glow instan, dan tambahkan 3D floating HTML/Canvas typography + UnrealBloomPass ringan. Kamera orbit lambat memakai Bezier ease tanpa berhenti total.",
+    "priority": "P1_high_transfer"
+  }
+]
