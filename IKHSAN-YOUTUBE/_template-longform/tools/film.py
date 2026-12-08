@@ -4,7 +4,7 @@
   python -I tools/film.py sync       → writes <chapter>/src/portal.json for every chapter in film order (portal in/out + seed)
 
 film.json:
-  slug     project folder name (aset/<slug>)            out   master name → out/<out>_v<versi>.mp4
+  slug     project folder name (IKHSAN-YOUTUBE/<slug>)              out   master name → IKHSAN-YOUTUBE/EXPORT/<out>_v<versi>.mp4
   vo       VO path pattern from the workspace root, {n} = take id, no extension (e.g. "audio/voiceover/xyz_vo_ahmad_{n}")
   bed      calm chapter music bed (beats.js BED.file "stok:<name>" reads assets/stok-situs/<name>)
   chapters film order. Kit chapters (src/beats.js present) need only {"dir"}; their VO/VOFF/duration come from beats.js.
@@ -26,7 +26,9 @@ def chapters():
         c.setdefault('kit', False)
         if 'dur' in c: out.append(c)
     return out
-def master(test=False): return PROJ / ('out/_test.mp4' if test else f"out/{F['out']}_v{F.get('versi', 1)}.mp4")
+def master(test=False):  # final master -> IKHSAN-YOUTUBE/EXPORT (Ikhsan 2026-12-05); test stays in out/
+    if test: return PROJ / 'out/_test.mp4'
+    (PROJ.parent / 'EXPORT').mkdir(exist_ok=True); return PROJ.parent / 'EXPORT' / f"{F['out']}_v{F.get('versi', 1)}.mp4"
 def sync():
     CH = chapters()
     for i, c in enumerate(CH):

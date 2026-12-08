@@ -7,7 +7,14 @@ import B from './beats.js';
 import { W, H, clamp, inv, lerp, E, IVORY, LIME, ivo, setFont, DISP, SER, MONO, DSP, SRF, MN, timing, makeChapter, loadImg,
   evid, fall, markLine, srcTag, slab, txt, countTo, fmt, gone } from './kit.js';
 import { kq, pop } from './draw.js';
-// import { strike, check } from './pustaka/dasar.js';      // pustaka: see aset/_pustaka/INDEX.md
+// ── SUPER-REF HYBRID PUSTAKA (Magnates × ColdFusion × James Jani × SunnyV2) ─────────────────────────
+// Panduan kalimat NARASI.md → fungsi & brief Ahpo: IKHSAN-YOUTUBE/_pustaka/NARASI-KE-VISUAL.md
+// import { evalCamRail, makeWorldProjector, drawArchivalFrame, drawChalkCallout, magnatesFilmicPass } from './pustaka/magnates_world.js';
+// import { opticalUnifier, curlSmoke, noirSandwich, mistParallax, metallicTitle, crumpledTearWipe, hexFlyThrough, magPortal } from './pustaka/magnates.js';
+// import { pageCurl, bendFlip, diegeticWipe, anchorDeviceMontage, tabletopDrop, coinAvalanche, saberFireLogo } from './pustaka/tactile.js';
+// import { reconstructedArticle, osWindowStack, zoomDesktopStage, voiceWaveformCard, metaUiPrompt, forensicScanlineUI } from './pustaka/evidence.js';
+// import { dofTimelineToken, liquidDrainGauge, finContrastGlide, wireframeBarChart, frostedOrgTree, radarPitchDive, boardTracker, slotDemosaic, showroomMonitor3D, livingLowerThird, starkClinicalMatrix } from './pustaka/investigasi.js';
+// import { slitScanTitleSlam, cipherCountdown, luminanceWordTitle, rgbPixelSortGlitch, rotoOccludedTitle } from './pustaka/slitscan.js';
 
 export function makeFilm() {
   const { T: A } = timing(B);

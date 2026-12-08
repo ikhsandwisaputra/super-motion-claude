@@ -74,17 +74,20 @@ export function endScreen(ctx, x, y, t, t0, o = {}) {
   const k = E.outCubic(inv(t0, t0 + 1.1, t)); if (k <= 0) return; const a0 = ctx.globalAlpha, L = x - 960;
   const g = ctx.createLinearGradient(L, 0, L + 1180, 0); g.addColorStop(0, `rgba(${BGRGB},.88)`); g.addColorStop(.62, `rgba(${BGRGB},.6)`); g.addColorStop(1, `rgba(${BGRGB},0)`);
   ctx.globalAlpha = a0 * k; ctx.fillStyle = g; ctx.fillRect(L, y - 540, 1180, 1080); ctx.globalAlpha = a0;
-  const lab = o.slot || ['VIDEO BERIKUTNYA', 'PILIHAN UNTUKMU'];
-  [[y - 210, t0 + .25], [y + 210, t0 + .55]].forEach(([sy, st], i) => { const q = E.outQuint(inv(st, st + .8, t)); if (q <= 0) return; const sc = lerp(.94, 1, q);
-    ctx.save(); ctx.translate(x + 480, sy); ctx.scale(sc, sc); ctx.globalAlpha = a0 * q; ctx.fillStyle = `rgba(${BGRGB},.6)`; rr(ctx, -320, -180, 640, 360, 18); ctx.fill();
-    if (i === 0 && o.kartu) { ctx.save(); rr(ctx, -320, -180, 640, 360, 18); ctx.clip(); ctx.scale(.64, .64); kartu(ctx, t, o.kartu === true ? {} : o.kartu); ctx.restore(); }
-    ctx.setLineDash([14, 10]); ctx.lineDashOffset = -10 * (t - t0); ctx.strokeStyle = ivo(.36); ctx.lineWidth = 2; rr(ctx, -320, -180, 640, 360, 18); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = LIME; ctx.fillRect(-320, -212, 11, 11); setFont(ctx, MN(17), 4); ctx.fillStyle = ivo(.8); ctx.textAlign = 'left'; ctx.fillText(lab[i], -300, -202); ctx.restore(); });
+  // Ikhsan (2026-11-25): default NO baked-in recommendation boxes/thumbnails — leave right photo clean for YouTube Studio native End Screen!
+  if (o.slots === true) {
+    const lab = o.slot || ['VIDEO BERIKUTNYA', 'PILIHAN UNTUKMU'];
+    [[y - 210, t0 + .25], [y + 210, t0 + .55]].forEach(([sy, st], i) => { const q = E.outQuint(inv(st, st + .8, t)); if (q <= 0) return; const sc = lerp(.94, 1, q);
+      ctx.save(); ctx.translate(x + 480, sy); ctx.scale(sc, sc); ctx.globalAlpha = a0 * q; ctx.fillStyle = `rgba(${BGRGB},.6)`; rr(ctx, -320, -180, 640, 360, 18); ctx.fill();
+      if (i === 0 && o.kartu) { ctx.save(); rr(ctx, -320, -180, 640, 360, 18); ctx.clip(); ctx.scale(.64, .64); kartu(ctx, t, o.kartu === true ? {} : o.kartu); ctx.restore(); }
+      ctx.setLineDash([14, 10]); ctx.lineDashOffset = -10 * (t - t0); ctx.strokeStyle = ivo(.36); ctx.lineWidth = 2; rr(ctx, -320, -180, 640, 360, 18); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = LIME; ctx.fillRect(-320, -212, 11, 11); setFont(ctx, MN(17), 4); ctx.fillStyle = ivo(.8); ctx.textAlign = 'left'; ctx.fillText(lab[i], -300, -202); ctx.restore(); });
+  }
   ctx.fillStyle = LIME; ctx.fillRect(x - 814, y - 210, 120 * kq(t, t0 + .1, .6), 6);
   const J = o.judul ?? ['JAGA ', 'ISINYA', '.'];
   if (Array.isArray(J)) markLine(ctx, J[0], J[1], J[2], x - 814, y - 60, t, t0 + .15, t0 + .55, DSP(140), { align: 'left', ls: 3 });
   else fall(ctx, J, x - 818, y - 70, t, t0 + .15, DSP(116), { ls: 3 });
-  txt(ctx, o.sub ?? 'tulis yang asli, pakai bahasamu.', x - 810, y + 25, t, t0 + .6, SRF(50), { col: ivo(.9) });
+  txt(ctx, o.sub ?? 'nyalakan bel notifikasi & bagikan ke keluarga.', x - 810, y + 25, t, t0 + .6, SRF(46), { col: ivo(.9) });
   if (o.subscribe !== false) subscribe(ctx, x - 599, y + 244, t, t0 + .4, o.subscribe || {});
 }
 

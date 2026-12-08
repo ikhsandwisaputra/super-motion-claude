@@ -2820,6 +2820,50 @@
   "modul": "portal"
  },
  {
+  "id": "portal.refractive-glass",
+  "nama": "addPortal",
+  "file": "js/portal/refractive-glass.js",
+  "tier": "alat",
+  "lihat": "Portal bab Magnates OpenAI: pita kaca buram horizontal mem-blur 3D emblem berputar + metallic light sweep",
+  "panggil": "addPortal(scene, {kicker:'BAB 2', title:'JUDUL', accent:'#72CAB1'})  // atau drawRefractivePortal()",
+  "asal": "super-ref openai (02:49)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "portal",
+   "transisi bab",
+   "magnates",
+   "glass",
+   "superref"
+  ],
+  "catatan": "Pasang via pustaka.py pakai <slug> --portal refractive-glass. Beri silence vacuum 0.8-1.2s sebelumnya.",
+  "demo": false,
+  "modul": "portal"
+ },
+ {
+  "id": "portal.rgb-grid",
+  "nama": "addPortal",
+  "file": "js/portal/rgb-grid.js",
+  "tier": "alat",
+  "lihat": "Portal bab ColdFusion: WebGL2 RGB-CA 3D Perspective Grid + jendela living footage 80%×81% (atau pureGrid)",
+  "panggil": "addPortal(scene, {kicker:'BAB 3', title:'JUDUL', pureGrid:false})  // atau drawRgbGridPortal()",
+  "asal": "super-ref xbox (03:50 & 22:40)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "portal",
+   "transisi bab",
+   "coldfusion",
+   "webgl2",
+   "superref"
+  ],
+  "catatan": "Pasang via pustaka.py pakai <slug> --portal rgb-grid. Cocok untuk breather Rhodes 3.5s tanpa VO.",
+  "demo": false,
+  "modul": "portal"
+ },
+ {
   "id": "season2.stripAccordion",
   "nama": "stripAccordion",
   "file": "js/season2.js",
@@ -3121,5 +3165,890 @@
    "season2"
   ],
   "modul": "season2"
+ },
+ {
+  "id": "magnates.opticalUnifier",
+  "nama": "opticalUnifier",
+  "file": "js/magnates.js",
+  "tier": "ciri",
+  "lihat": "Post-FX lensa global WebGL2: radial vignette + edge CA reaktif kecepatan + tilt-shift DOF + controlled bloom + grain",
+  "panggil": "opticalUnifier(ctx, t, {ca:0.35, vig:0.32, grain:0.028, bloom:0.42, tiltBlur:0, letterbox:0})",
+  "asal": "super-ref 5 video (youtube/openai/deadstock/xbox/pvz)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "postfx",
+   "webgl2",
+   "optik",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.curlSmoke",
+  "nama": "curlSmoke",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Kabut volumetrik fBM curl-noise WebGL2 + diagonal god-ray + bokeh dust (desaturated, neon 0%)",
+  "panggil": "curlSmoke(ctx, t, {bg:'#050A07', tint:'#426A58', intensity:0.78, ray:0.65, motes:26})",
+  "asal": "super-ref youtube/openai",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "atmosfer",
+   "webgl2",
+   "kabut",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.noirSandwich",
+  "nama": "noirSandwich",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Noir Cutout Portrait Sandwich 5-lapis: pilar → asap → cutout rim-light Ahpo → nameplate → meja blur depan",
+  "panggil": "noirSandwich(ctx, [{im, name, x, z, activeAt, dimAfter}], t, t0, {accent:'#72CAB1', tint:'#374B44'})",
+  "asal": "super-ref openai Part 3 (04:55)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "parallax",
+   "cutout",
+   "noir",
+   "ahpo",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.mistParallax",
+  "nama": "mistParallax",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "5-Plane Rim-Lit Cutout Mist Parallax: FG ekstrem bokeh + hero tajam + far kabut dengan slow dolly 3D",
+  "panggil": "mistParallax(ctx, [{im, x, y, z, scale}], t, t0, {bg:'#070102', tint:'#8F0B10', rim:'#FF242A'})",
+  "asal": "super-ref youtube Ch10 (37:14)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "parallax",
+   "cutout",
+   "klimaks",
+   "ahpo",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.metallicTitle",
+  "nama": "metallicTitle",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Judul Hero 3D Metallic Gradient + 1.5px razor bevel + sapuan cahaya kiri→kanan + Micro-HUD radial ticks",
+  "panggil": "metallicTitle(ctx, 'SEJARAH GILA', 'OPENAI', t, t0, {accent:'#72CAB1', size:152, hud:true})",
+  "asal": "super-ref openai (00:31) & youtube (00:35)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "tipografi",
+   "judul",
+   "metallic",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.crumpledTearWipe",
+  "nama": "crumpledTearWipe",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Transisi WebGL2 kertas kusut 12fps + sobekan diagonal/petir terbelah dengan percikan bokeh",
+  "panggil": "crumpledTearWipe(ctx, imA, imB, t, t0, {dur:1.25, edgeCol:'#C8F53C', crumple:1.0})",
+  "asal": "super-ref youtube (00:06.6) & openai (00:23.8)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "webgl2",
+   "kertas",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.hexFlyThrough",
+  "nama": "hexFlyThrough",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Terowongan heksagon 3D Z-fly-through (maju atau mundur reverse) untuk transisi portal antar-adegan",
+  "panggil": "hexFlyThrough(ctx, t, t0, {dur:0.75, reverse:false, accent:'#72CAB1', rings:4})",
+  "asal": "super-ref openai (00:18 & 02:49)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "portal",
+   "3d",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates.magPortal",
+  "nama": "magPortal",
+  "file": "js/magnates.js",
+  "tier": "alat",
+  "lihat": "Portal kaca pembesar: latar blur+desaturasi progresif → dunia baru tajam di lensa → zoom-through eksponensial",
+  "panggil": "magPortal(ctx, bgIm, insideIm, t, t0, {dur:2.6, diveAt:1.65})",
+  "asal": "super-ref youtube Ch1 (00:53.5)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "portal",
+   "lensa",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.pageCurl",
+  "nama": "pageCurl",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "WebGL2 3D Cylinder Page-Curl IN/OUT (CC Page Turn): gulungan silinder diagonal + specular belakang + bayangan",
+  "panggil": "pageCurl(ctx, cardImg, x, y, w, h, t, t0, {dur:0.95, out:false, radius:0.14})",
+  "asal": "super-ref pvz (00:12.1 & 00:21.6)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "webgl2",
+   "kertas",
+   "bukti",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.bendFlip",
+  "nama": "bendFlip",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "3D Dual-Sided S-Wave Bendable Paper Flip: kartu melengkung organik 0°→180° menukar bukti A ke B",
+  "panggil": "bendFlip(ctx, cardA, cardB, x, y, w, h, t, t0, {dur:1.25, bend:44})",
+  "asal": "super-ref pvz (01:14.3)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "kertas",
+   "bukti",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.diegeticWipe",
+  "nama": "diegeticWipe",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "Foreground Occluder / Diegetic Wipe: objek/pilar melesat dengan motion blur menyeret diagonal wipe",
+  "panggil": "diegeticWipe(ctx, imA, imB, propIm, t, t0, {dur:0.65, dir:1, tilt:140})",
+  "asal": "super-ref pvz (00:03.4) & openai Part 1",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "wipe",
+   "parallax",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.anchorDeviceMontage",
+  "nama": "anchorDeviceMontage",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "Center-Anchor Multi-Device Match-Cut: konten terkunci di (960,540) sementara bezel perangkat berganti tiap 0.42s",
+  "panggil": "anchorDeviceMontage(ctx, feedIm, [{label, w, h, bezelCol, bgCol}], t, t0, {step:0.42})",
+  "asal": "super-ref pvz (01:34.8)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "matchcut",
+   "device",
+   "montase",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.tabletopDrop",
+  "nama": "tabletopDrop",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "3D Tabletop Magazine Z-Drop: sampul/dokumen jatuh dari kamera Z dalam 7–8f ke meja spotlight + tumpukan bayangan",
+  "panggil": "tabletopDrop(ctx, [{im, at, rotDeg, ox, oy}], t, t0, {dateLabel:'1 MARET 1999'})",
+  "asal": "super-ref xbox Ch1 (03:53)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "bukti",
+   "majalah",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.coinAvalanche",
+  "nama": "coinAvalanche",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "Hujan partikel koin/ikon deterministik (220+ instance gravitasi) memenuhi layar untuk wipe alami",
+  "panggil": "coinAvalanche(ctx, spriteIm, t, t0, {count:220, dur:1.9, label:'$'})",
+  "asal": "super-ref pvz (01:18.1)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "partikel",
+   "fisika",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "tactile.saberFireLogo",
+  "nama": "saberFireLogo",
+  "file": "js/tactile.js",
+  "tier": "alat",
+  "lihat": "Trim-Path Z-Dolly logo outline → WebGL2 Curl-Noise Saber Fire Ignition menyala oranye-api",
+  "panggil": "saberFireLogo(ctx, 'LOGO', W/2, H/2, t, t0, {igniteAt:1.1, size:220})",
+  "asal": "super-ref pvz (01:44.6)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "logo",
+   "webgl2",
+   "api",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.reconstructedArticle",
+  "nama": "reconstructedArticle",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "Artikel koran 100% vektor tajam zoom 300% dengan 4 mode: cursor dimmed HL, 3-beat whip+ink dim, selective blur, 2.2x popout",
+  "panggil": "reconstructedArticle(ctx, {masthead, headline, lines, hlLine, source}, t, t0, {mode:'cursor'|'whip3'|'selective'|'popout'})",
+  "asal": "super-ref 5 video (xbox/deadstock/pvz/openai/youtube)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "bukti",
+   "artikel",
+   "stabilo",
+   "whip",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.osWindowStack",
+  "nama": "osWindowStack",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "OS-Window 3D Cascade Stack ala ColdFusion: bingkai tajam 0px #D5D7DA meluncur quintic + scrim 92%",
+  "panggil": "osWindowStack(ctx, [{title:'bukti.jpg', im, x, y, w, h, at}], t, t0, {bgIm})",
+  "asal": "super-ref xbox (00:12)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "ui",
+   "bukti",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.zoomDesktopStage",
+  "nama": "zoomDesktopStage",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "Diegetic Desktop + Zoom dark-mode active-speaker green border + typewriter solid black name tag",
+  "panggil": "zoomDesktopStage(ctx, {feedIm, tag:'NARASUMBER', tagAt:0.65, zoomAt:1.6}, t, t0)",
+  "asal": "super-ref deadstock (00:05–00:13)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "ui",
+   "wawancara",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.voiceWaveformCard",
+  "nama": "voiceWaveformCard",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "Kartu 3D miring 'Voice of [Nama].' + 48-bar waveform deterministik + potret B&W redup di sisi kiri",
+  "panggil": "voiceWaveformCard(ctx, {name:'Tokoh', role:'Jabatan', portraitIm, accent:'#72CAB1'}, t, t0)",
+  "asal": "super-ref openai Part 4 (09:20)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "audio",
+   "kutipan",
+   "ui",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.metaUiPrompt",
+  "nama": "metaUiPrompt",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "Meta-UI kotak prompt diketik 28 char/s + kursor motion-smear klik tombol ↑ → 1f snap chapter reveal",
+  "panggil": "metaUiPrompt(ctx, {prompt:'Tanya...', title:'BAB 1', sub:'Judul', clickAt:1.55}, t, t0)",
+  "asal": "super-ref openai Part 1 (00:49)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "ui",
+   "prompt",
+   "portal",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "evidence.forensicScanlineUI",
+  "nama": "forensicScanlineUI",
+  "file": "js/evidence.js",
+  "tier": "alat",
+  "lihat": "Overlay 2px vertical aperture-grille monitor scanlines + panah brush melengkung untuk forensik digital",
+  "panggil": "forensicScanlineUI(ctx, im, t, t0, {targetX:0.52, targetY:0.44, label:'JEJAK'})",
+  "asal": "super-ref xbox Ch4 (16:15)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "ui",
+   "forensik",
+   "scanline",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.dofTimelineToken",
+  "nama": "dofTimelineToken",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Horizontal Dark-Grid DOF Timeline + Traveling Accent Token meluncur mendahului pan kamera (O(1) half-res DOF)",
+  "panggil": "dofTimelineToken(ctx, [{label, sub, im, at}], t, t0, {accent:'#F05A28'})",
+  "asal": "super-ref xbox (01:03)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "timeline",
+   "data",
+   "dof",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.liquidDrainGauge",
+  "nama": "liquidDrainGauge",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Glyph raksasa ($1) terkuras turun easeOutExpo ke outline + kaliper siku + sublabel otomatis ≈ Rp…",
+  "panggil": "liquidDrainGauge(ctx, {glyph:'$1', drainPct:0.64, deltaLabel:'-$0.64', usdVal:-0.64, bgIm}, t, t0)",
+  "asal": "super-ref xbox (01:26)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "uang",
+   "rupiah",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.finContrastGlide",
+  "nama": "finContrastGlide",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Angka investasi meluncur anggun ke kiri (1.15s) membuka panah merah + angka rugi & ≈ Rp… di atas artikel redup",
+  "panggil": "finContrastGlide(ctx, {leftVal:'$20 Miliar', leftUsd:20e9, rightVal:'-$500 Juta', rightUsd:-500e6, bgIm}, t, t0)",
+  "asal": "super-ref xbox Ch4 (18:56)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "uang",
+   "rupiah",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.wireframeBarChart",
+  "nama": "wireframeBarChart",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "3D Wireframe-to-Fill Bar Chart: garis putih 1.5px tergambar dulu lalu diisi gradien naik ke puncak",
+  "panggil": "wireframeBarChart(ctx, [{label, sub, val, height, col}], t, t0)",
+  "asal": "super-ref openai Part 8 (22:58)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "grafik",
+   "3d",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.frostedOrgTree",
+  "nama": "frostedOrgTree",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "White-Room Frosted Ghost Backdrop + pohon cabang T ortogonal tergambar sinkron narasi",
+  "panggil": "frostedOrgTree(ctx, {hero:'20%', sub:'PHK', branches:[{val, sub, at}], bgIm}, t, t0)",
+  "asal": "super-ref xbox Ch4 (20:30)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "organisasi",
+   "whiteroom",
+   "coldfusion",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.radarPitchDive",
+  "nama": "radarPitchDive",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "2D Top-Down Radar rebah menjadi lantai 3D (pitch 0°→70°) + pilar koin + odometer + literal surface dive",
+  "panggil": "radarPitchDive(ctx, {valFrom:4.5, valTo:6.7, usdTo:6.7e9, tiltAt:1.1}, t, t0, {diveAt:3.2})",
+  "asal": "super-ref youtube Ch7 (25:26)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "3d",
+   "kamera",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.boardTracker",
+  "nama": "boardTracker",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Intelligence Board Tracker di petrol-slate + grid '+' dengan stempel grunge -4° (FIRED/RESIGNED) & morph '? CEO BARU'",
+  "panggil": "boardTracker(ctx, [{name, role, im, stamp, stampAt, morphNewAt}], t, t0)",
+  "asal": "super-ref openai Part 9 (29:53)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "investigasi",
+   "stempel",
+   "thriller",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.slotDemosaic",
+  "nama": "slotDemosaic",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Vertical Slot-Reel Roll + Progressive De-Mosaic (8×8 → 16×16 → 32×32 → tajam) untuk bongkar aktor tersembunyi",
+  "panggil": "slotDemosaic(ctx, imA, imB, x, y, w, h, t, t0, {dur:1.35})",
+  "asal": "super-ref deadstock (17:45)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "investigasi",
+   "reveal",
+   "mosaic",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.showroomMonitor3D",
+  "nama": "showroomMonitor3D",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Ruang 3D gelap persisten + monitor diegetik (dive-in layar) + mode Macro Stepped Death Tick ($29.91→$29.65)",
+  "panggil": "showroomMonitor3D(ctx, drawScreenFn, t, t0, {signage:'DATA ROOM', diveAt:1.6, deathTicks:[29.91,29.86,29.65], deathAt:3.2})",
+  "asal": "super-ref deadstock (08:38 & 09:13)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "3d",
+   "monitor",
+   "saham",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.livingLowerThird",
+  "nama": "livingLowerThird",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Lower-third fit-to-text berkode warna yang bermutasi real-time di tengah kalimat (Investor → Mantan Investor)",
+  "panggil": "livingLowerThird(ctx, {name, roleA, colA, roleB, colB, mutateAt}, t, t0)",
+  "asal": "super-ref deadstock (50:24→50:36)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "hud",
+   "lowerthird",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "investigasi.starkClinicalMatrix",
+  "nama": "starkClinicalMatrix",
+  "file": "js/investigasi.js",
+  "tier": "alat",
+  "lihat": "Pattern interrupt hitam pekat #000000 klinis tanpa tekstur dengan matriks kolom Hijau vs Merah untuk vonis akhir",
+  "panggil": "starkClinicalMatrix(ctx, 'LINIMASA', [{top, topDate, bot, botDate, at}], t, t0)",
+  "asal": "super-ref pvz Bab 6 (09:03)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "data",
+   "vonis",
+   "minimalis",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "slitscan.slitScanTitleSlam",
+  "nama": "slitScanTitleSlam",
+  "file": "js/slitscan.js",
+  "tier": "alat",
+  "lihat": "Slit-Scan Echo Kinetic Title (WebGL2 barrel warp + horizontal slice matte) → 1-frame Hard Invert Slam cyclorama putih",
+  "panggil": "slitScanTitleSlam(ctx, 'KICKER', 'BARIS', 'AKSEN', t, t0, {slamAt:2.2, accent:'#2568D8'})",
+  "asal": "super-ref deadstock (02:05–02:11)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "judul",
+   "webgl2",
+   "slitscan",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "slitscan.cipherCountdown",
+  "nama": "cipherCountdown",
+  "file": "js/slitscan.js",
+  "tier": "alat",
+  "lihat": "Intertitle Cipher Scramble-Decode Countdown di void gelap berdebu (16 HARI MENJELANG...)",
+  "panggil": "cipherCountdown(ctx, 16, 'HARI', 'MENJELANG KEJATUHAN', t, t0, {dur:1.15})",
+  "asal": "super-ref deadstock (36:36)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "intertitle",
+   "countdown",
+   "cipher",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "slitscan.luminanceWordTitle",
+  "nama": "luminanceWordTitle",
+  "file": "js/slitscan.js",
+  "tier": "alat",
+  "lihat": "Judul editorial muncul per kata lewat dark-to-white luminance fade (0px geser, drop shadow tajam)",
+  "panggil": "luminanceWordTitle(ctx, [[{text:'KENAPA', at:0.2}]], x, y, t, t0, {size:128})",
+  "asal": "super-ref pvz (00:32)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "tipografi",
+   "judul",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "slitscan.rgbPixelSortGlitch",
+  "nama": "rgbPixelSortGlitch",
+  "file": "js/slitscan.js",
+  "tier": "alat",
+  "lihat": "Transisi WebGL2 0.34s RGB Scanline + 2-Frame Vertical Pixel-Sort Glitch burst",
+  "panggil": "rgbPixelSortGlitch(ctx, imA, imB, t, t0, {dur:0.34})",
+  "asal": "super-ref pvz (01:53.2)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "transisi",
+   "webgl2",
+   "glitch",
+   "sunnyv2",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "slitscan.rotoOccludedTitle",
+  "nama": "rotoOccludedTitle",
+  "file": "js/slitscan.js",
+  "tier": "alat",
+  "lihat": "Roto-Occluded Foreground Chapter Title: teks mengetik di belakang objek foreground nyata (BG → Title → FG Mask)",
+  "panggil": "rotoOccludedTitle(ctx, bgIm, fgMaskIm, 'JUDUL BAB', 'Subjudul', t, t0)",
+  "asal": "super-ref deadstock (51:30)",
+  "film": [
+   "demo-super-ref-lab"
+  ],
+  "tag": [
+   "judul",
+   "roto",
+   "ahpo",
+   "jamesjani",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates_world.evalCamRail",
+  "nama": "evalCamRail",
+  "file": "js/magnates_world.js",
+  "tier": "ciri",
+  "lihat": "Interpolasi rel kamera 3D kontinu (0 hard cut) + handheld breathing float + estimasi kecepatan layar (velX/velY) untuk directional motion blur",
+  "panggil": "const cam = evalCamRail(CAM_RAIL, t, {floatAmp:0.9})",
+  "asal": "super-ref openai Part 1 (01:00–01:48)",
+  "film": [
+   "demo-magnates-20s"
+  ],
+  "tag": [
+   "kamera",
+   "3d",
+   "magnates",
+   "kontinu",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates_world.makeWorldProjector",
+  "nama": "makeWorldProjector",
+  "file": "js/magnates_world.js",
+  "tier": "ciri",
+  "lihat": "Proyektor kamera 3D perspektif sejati (rotY/rotZ) + real per-plane optical DOF & live rack focus (O(1) multi-res padded scratch blur, 0 tepi pudar!)",
+  "panggil": "const world = makeWorldProjector(cam); world.drawPlane(ctx, {x, y, z, w, h, ry, rz, blurMul, draw})",
+  "asal": "super-ref openai Part 1 (01:00–01:48)",
+  "film": [
+   "demo-magnates-20s"
+  ],
+  "tag": [
+   "kamera",
+   "3d",
+   "dof",
+   "bokeh",
+   "rackfocus",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates_world.drawArchivalFrame",
+  "nama": "drawArchivalFrame",
+  "file": "js/magnates_world.js",
+  "tier": "alat",
+  "lihat": "Bingkai foto arsip 3D matte hangat + bayangan lembut + smooth sepia-to-color colorization (colorize: 0→1) saat push-in menembus bingkai",
+  "panggil": "drawArchivalFrame(g, im, w, h, {frameCol:'#695C4E', border:34, colorize:0..1, warmOverlay:0.16})",
+  "asal": "super-ref openai Part 1 (01:28–01:44)",
+  "film": [
+   "demo-magnates-20s"
+  ],
+  "tag": [
+   "foto",
+   "arsip",
+   "colorize",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates_world.drawChalkCallout",
+  "nama": "drawChalkCallout",
+  "file": "js/magnates_world.js",
+  "tier": "alat",
+  "lihat": "Label tulisan tangan kapur Caveat (#FAF0CA) + warm peach glow + panah lengkung meruncing yang digambar bertahap di ruang 3D",
+  "panggil": "drawChalkCallout(g, 'Layar Telemetri', x, y, t, t0, {arrowFrom:[fx,fy], arrowCtrl:[cx,cy], arrowTo:[tx,ty]})",
+  "asal": "super-ref openai Part 1 (01:43–01:47)",
+  "film": [
+   "demo-magnates-20s"
+  ],
+  "tag": [
+   "tipografi",
+   "kapur",
+   "callout",
+   "panah",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
+ },
+ {
+  "id": "magnates_world.magnatesFilmicPass",
+  "nama": "magnatesFilmicPass",
+  "file": "js/magnates_world.js",
+  "tier": "ciri",
+  "lihat": "Post-FX WebGL2 lensa sinema Magnates: velocity-coupled 9-tap directional motion blur + Pro-Mist 1/2 warm halation bloom + lens CA + lifted warm blacks + 35mm hairline scratches & micro dust",
+  "panggil": "magnatesFilmicPass(ctx, t, {halation:0.9, ca:0.85, warmth:0.75, scratches:0.8, velX:cam.velX, velY:cam.velY})",
+  "asal": "super-ref openai Part 1 (01:00–01:48)",
+  "film": [
+   "demo-magnates-20s"
+  ],
+  "tag": [
+   "postfx",
+   "webgl2",
+   "promist",
+   "halation",
+   "motionblur",
+   "magnates",
+   "superref"
+  ],
+  "demo": false,
+  "modul": "superref"
  }
 ]

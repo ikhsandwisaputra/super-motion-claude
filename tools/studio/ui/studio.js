@@ -2,11 +2,14 @@
 const $ = s => document.querySelector(s);
 const S = { marking: false, draftMarks: null, showMarks: null, vz: 1, t: 0, playing: false, mode: 'live', inT: null, outT: null, zoom: 1, scroll: 0, notes: [], patches: [], running: [], M: null,
   busy: false, drawn: -1, draws: 0, lastFpsT: performance.now(), clock0: 0, wall0: 0 };
+const BASE = location.pathname.replace(/\/[^/]*$/, '');
+const QS = new URLSearchParams(location.search);
 const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return `${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const api = (p, body) => fetch(p, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
+const api = (p, body) => fetch(BASE + p, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => r.json());
 let FW = null; const audio = new Audio(); audio.preload = 'auto';
 const DUR = () => S.M.dur || (S.M.frames_n / S.M.fps) || 60;
+const notifyParent = msg => { try { if (window.parent && window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) {} };
 
 // ---------- boot ----------
 (async () => {
@@ -14,7 +17,7 @@ const DUR = () => S.M.dur || (S.M.frames_n / S.M.fps) || 60;
   $('#name').textContent = 'Studio · ' + S.M.name; document.title = 'Studio ' + S.M.name;
   setupAudio();
   S.notes = []; setNotes(await api('/api/notes'));
-  const ifr = $('#film'); ifr.src = '/p/src/index.html?studio=1';
+  const ifr = $('#film'); ifr.src = BASE + '/p/src/index.html?studio=1';
   ifr.onload = async () => {
     FW = ifr.contentWindow;
     for (let i = 0; i < 600 && !FW.ready; i++) await new Promise(r => setTimeout(r, 50));
@@ -22,15 +25,27 @@ const DUR = () => S.M.dur || (S.M.frames_n / S.M.fps) || 60;
     if (!S.M.dur && FW.NFRAMES) S.M.dur = FW.NFRAMES / FW.FILM_FPS;
     if (!FW.preview) { $('#loading').textContent = 'film ini belum punya window.preview (lihat tools/studio/README.md)'; return; }
     $('#loading').style.display = 'none'; S.drawn = -1;
+    const tInit = parseFloat(QS.get('t'));
+    if (!isNaN(tInit) && tInit > 0) seek(tInit);
+    if (QS.get('autoplay') === '1' && !S.playing) play(true);
+    notifyParent({ type: 'studio-ready', bab: S.M.name, dur: DUR() });
   };
   S.ver = (await api('/api/version')).v;
   fit(); updRange(); renderNotes(); pollPatches(); pollNotes(); watchSource(); requestAnimationFrame(loop);
 })();
+addEventListener('message', e => {
+  const d = e.data; if (!d || typeof d !== 'object') return;
+  if (d.type === 'studio-seek' && typeof d.t === 'number') seek(d.t);
+  else if (d.type === 'studio-play') play(d.on !== undefined ? !!d.on : !S.playing);
+});
 
+function fwSize() { return [(S.M && S.M.width) || 1920, (S.M && S.M.height) || 1080]; }
 function fit() {
-  const vw = $('#viewer'), st = $('#stage'), wFit = Math.max(160, Math.min(vw.clientWidth - 24, (vw.clientHeight - 24) * 16 / 9)), w = wFit * S.vz;
+  const [FW_W, FW_H] = fwSize(), baseW = FW_W / 2, baseH = FW_H / 2, ar = FW_W / FW_H;
+  const vw = $('#viewer'), st = $('#stage'), wFit = Math.max(160, Math.min(vw.clientWidth - 24, (vw.clientHeight - 24) * ar)), w = wFit * S.vz;
   $('#vzLbl').textContent = S.vz === 1 ? 'Fit' : Math.round(S.vz * 100) + '%';   // % of the fitted size, up to 200 %
-  const h = w * 9 / 16; st.style.width = w + 'px'; st.style.height = h + 'px'; $('#film').style.transform = `scale(${w / 960})`;
+  const h = w / ar; st.style.width = w + 'px'; st.style.height = h + 'px';
+  const f = $('#film'); f.style.width = baseW + 'px'; f.style.height = baseH + 'px'; f.style.transform = `scale(${w / baseW})`;
   st.style.left = Math.max(12, (vw.clientWidth - w) / 2) + 'px'; st.style.top = Math.max(12, (vw.clientHeight - h) / 2) + 'px';
   drawMarks();
   const c = $('#tl'); c.width = c.clientWidth * devicePixelRatio; c.height = c.clientHeight * devicePixelRatio; drawTL();
@@ -86,7 +101,7 @@ function play(on = !S.playing) {
 function seek(t) { S.t = Math.min(Math.max(0, t), DUR()); setTimeout(drawMarks, 0); if (S.playing) { S.clock0 = S.t; S.wall0 = performance.now(); if (S.M.audio) { audio.currentTime = S.t; syncExtra(true); } } }
 const img = $('#cache'); let imgBusy = false; img.onload = img.onerror = () => { imgBusy = false; S.draws++; };
 async function loop() {
-  const t = now(); if (S.playing) { S.t = t; if (t >= DUR()) play(false); if (EXTRA.length && (loop.n = (loop.n || 0) + 1) % 4 === 0) syncExtra(false); }
+  const t = now(); if (S.playing) { S.t = t; if (t >= DUR()) { play(false); notifyParent({ type: 'studio-ended', bab: S.M && S.M.name }); } if (EXTRA.length && (loop.n = (loop.n || 0) + 1) % 4 === 0) syncExtra(false); }
   const f = Math.round(t * S.M.fps);
   if (S.mode === 'live' && FW && FW.preview && !S.busy && f !== S.drawn) {
     S.busy = true; S.drawn = f;
@@ -207,8 +222,9 @@ async function addNote(send) { const txt = $('#noteText').value.trim(); if (!txt
 // frame at the marked time (final-look still, 1 sub-frame) with the boxes burned in, so Claude sees exactly what was meant
 async function shotWithMarks(dm) {
   if (!FW || !FW.renderAt) return null;
+  const [FW_W, FW_H] = fwSize();
   const url = await FW.renderAt(dm.t, 1); const im = new Image(); im.src = url; await im.decode();
-  const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 1920, 1080);
+  const c = document.createElement('canvas'); c.width = FW_W; c.height = FW_H; const g = c.getContext('2d'); g.drawImage(im, 0, 0, FW_W, FW_H);
   g.lineWidth = 5; g.font = 'bold 30px system-ui';
   dm.boxes.forEach(([x, y, w, h], i) => { g.strokeStyle = '#ff3b6b'; g.strokeRect(x, y, w, h); g.fillStyle = '#ff3b6b'; g.fillRect(x - 2.5, y - 40, 44, 40); g.fillStyle = '#fff'; g.fillText(String(i + 1), x + 9, y - 10); });
   g.fillStyle = '#000b'; g.fillRect(0, 0, 230, 46); g.fillStyle = '#fff'; g.font = '26px ui-monospace,monospace'; g.fillText(fmt(dm.t), 14, 32);
@@ -225,7 +241,8 @@ function updMarkInfo() { const el = $('#markInfo'), dm = S.draftMarks;
   else if (S.marking) { el.style.display = 'block'; el.textContent = 'Drag kotak di layar preview pada bagian yang kurang pas. Bisa lebih dari satu.'; }
   else el.style.display = 'none'; }
 function drawMarks() {
-  const box = $('#marks'), st = $('#stage'), k = st.clientWidth / 1920; box.innerHTML = '';
+  const [FW_W] = fwSize();
+  const box = $('#marks'), st = $('#stage'), k = st.clientWidth / FW_W; box.innerHTML = '';
   const put = (b, i, ro, onDel) => { const [x, y, w, h] = b, d = document.createElement('div'); d.className = 'mk' + (ro ? ' ro' : '');
     Object.assign(d.style, { left: x * k + 'px', top: y * k + 'px', width: w * k + 'px', height: h * k + 'px' }); d.innerHTML = `<b>${i + 1}</b>` + (onDel ? '<i title="hapus kotak ini">×</i>' : '');
     if (onDel) d.querySelector('i').onclick = e => { e.stopPropagation(); onDel(); }; box.appendChild(d); };
@@ -234,7 +251,7 @@ function drawMarks() {
   const sm = S.showMarks; if (sm && Math.abs(sm.t - S.t) < 0.02) sm.boxes.forEach((b, i) => put(b, i, true));
 }
 { const mk = $('#marks'); let a = null, live = null;
-  const pt = e => { const r = mk.getBoundingClientRect(), k = 1920 / r.width; return [Math.min(1920, Math.max(0, (e.clientX - r.left) * k)), Math.min(1080, Math.max(0, (e.clientY - r.top) * k))]; };
+  const pt = e => { const [FW_W, FW_H] = fwSize(), r = mk.getBoundingClientRect(), k = FW_W / r.width; return [Math.min(FW_W, Math.max(0, (e.clientX - r.left) * k)), Math.min(FW_H, Math.max(0, (e.clientY - r.top) * k))]; };
   mk.addEventListener('mousedown', e => { if (!S.marking || e.target.tagName === 'I') return; e.preventDefault(); if (Math.abs(S.draftMarks.t - S.t) > 1e-3) S.draftMarks = { t: +S.t.toFixed(3), boxes: [] };
     a = pt(e); live = [a[0], a[1], 0, 0]; S.draftMarks.boxes.push(live); });
   addEventListener('mousemove', e => { if (!a) return; const b = pt(e); live[0] = Math.min(a[0], b[0]); live[1] = Math.min(a[1], b[1]); live[2] = Math.abs(b[0] - a[0]); live[3] = Math.abs(b[1] - a[1]); drawMarks(); });
@@ -256,9 +273,9 @@ function renderNotes() {
     if (st === 'selesai') btn.push('<button data-a="again">Buka lagi</button>');
     if (st !== 'antri' && st !== 'dikerjakan') btn.push('<button data-a="arch" title="disembunyikan, tidak dihapus">Arsip</button>');
     li.innerHTML = `<span class="t">${fmt(n.t0)}–${fmt(n.t1)}</span><span class="badge ${cls}">${esc(st)}</span> <div class="txt">${esc(n.text)}</div>
-      ${n.shot ? `<img class="shot" src="/p/${esc(n.shot)}" alt="area" data-a="shot">` : ''}${n.reply ? `<div class="reply">Claude: ${esc(n.reply)}</div>` : ''}<div class="row">${btn.join('')}</div>`;
+      ${n.shot ? `<img class="shot" src="${BASE}/p/${esc(n.shot)}" alt="area" data-a="shot">` : ''}${n.reply ? `<div class="reply">Claude: ${esc(n.reply)}</div>` : ''}<div class="row">${btn.join('')}</div>`;
     li.onclick = e => { const a = e.target.dataset.a || (e.target.classList.contains('t') && 'go'); if (!a) return;
-      if (a === 'shot') { $('#dlgBody').innerHTML = `<img src="/p/${esc(n.shot)}" style="width:100%">`; $('#dlg').showModal(); return; }
+      if (a === 'shot') { $('#dlgBody').innerHTML = `<img src="${BASE}/p/${esc(n.shot)}" style="width:100%">`; $('#dlg').showModal(); return; }
       if (a === 'go') { S.showMarks = n.marks || null; seek(n.marks ? n.marks.t : n.t0); S.inT = n.t0; S.outT = n.t1; S.scroll = Math.max(0, n.t0 - view().span * 0.2); updRange(); }
       if (a === 'send') noteOp({ op: 'send', id: n.id });
       if (a === 'patch') { startPatch(n.t0, n.t1, false, n.text); }
@@ -308,6 +325,7 @@ $('#help').onclick = () => { $('#dlgBody').innerHTML = `<h3>Shortcut</h3><p>Spac
 addEventListener('keydown', e => {
   if (e.target.tagName === 'TEXTAREA') { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) addNote(true); return; }
   const fr = 1 / S.M.fps;
+  if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); notifyParent({ type: 'studio-nav', dir: e.key === 'ArrowRight' ? 1 : -1 }); return; }
   if (e.code === 'Space') { e.preventDefault(); play(); }
   else if (e.key === 'ArrowLeft') seek(S.t - (e.shiftKey ? 1 : fr));
   else if (e.key === 'ArrowRight') seek(S.t + (e.shiftKey ? 1 : fr));
@@ -328,7 +346,7 @@ async function reloadFilm() {
   const M = await api('/api/meta'); const audioChanged = M.audio && S.M.audio; S.M = M; if (!S.M.dur && FW && FW.NFRAMES) S.M.dur = FW.NFRAMES / FW.FILM_FPS;
   if (audioChanged) { const ct = audio.currentTime; setupAudio(); audio.currentTime = ct; syncExtra(true); }
   $('#loading').style.display = 'flex'; $('#loading').textContent = 'source berubah, memuat ulang…'; FW = null;
-  $('#film').src = '/p/src/index.html?studio=1&v=' + Date.now();   // onload handler re-attaches FW, keeps S.t
+  $('#film').src = BASE + '/p/src/index.html?studio=1&v=' + Date.now();   // onload handler re-attaches FW, keeps S.t
   toast('↻ source diperbarui ' + new Date().toLocaleTimeString());
 }
 async function watchSource() {

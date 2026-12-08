@@ -10,7 +10,7 @@ def project_cfg(proj):
     """Project contract: src/index.html (window.preview/render/NFRAMES), tools/render.py, build/mix_full.wav.
     Optional <proj>/studio.json overrides {"frames": "build/frames_v2", "audio": "build/mix_full.wav", "fps": 30}."""
     proj = os.path.abspath(proj)
-    cfg = {"fps": 30, "audio": "build/mix_full.wav", "frames": None}
+    cfg = {"fps": 30, "width": 1920, "height": 1080, "audio": "build/mix_full.wav", "frames": None}
     p = os.path.join(proj, "studio.json")
     if os.path.exists(p):
         cfg.update(json.load(open(p)))

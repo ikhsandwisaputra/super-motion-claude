@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Film Studio</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --bar: #121417;
+      --line: #262930;
+      --text: #ecece8;
+      --dim: #8c9098;
+      --lime: #c8f53c;
+      --acc: #ff6a2b;
+      --ok: #4cc38a
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font: 12.5px/1.35 system-ui, sans-serif;
+      overflow: hidden
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100vh
+    }
+
+    #topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--line);
+      min-height: 44px;
+      overflow-x: auto
+    }
+
+    #title {
+      font-weight: 700;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-right: 6px;
+      border-right: 1px solid var(--line)
+    }
+
+    #title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--lime);
+      display: inline-block
+    }
+
+    #total {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--dim)
+    }
+
+    #tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 1px 0;
+      flex: 1
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #1a1d22;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      font: inherit;
+      transition: border-color .15s, background .15s
+    }
+
+    .tab:hover {
+      border-color: #525866;
+      background: #22262d
+    }
+
+    .tab.on {
+      background: var(--lime);
+      color: #11120e;
+      border-color: var(--lime);
+      font-weight: 700
+    }
+
+    .tab .idx {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      opacity: .65
+    }
+
+    .tab .dur {
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      opacity: .68
+    }
+
+    .tab .nb {
+      background: var(--acc);
+      color: #111;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 9px
+    }
+
+    .tab.on .nb {
+      background: #111;
+      color: var(--lime)
+    }
+
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      padding-left: 6px;
+      border-left: 1px solid var(--line)
+    }
+
+    button.btn {
+      background: #1d2026;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font: inherit;
+      white-space: nowrap
+    }
+
+    button.btn:hover {
+      border-color: #555
+    }
+
+    button.btn:disabled {
+      opacity: .38;
+      cursor: not-allowed
+    }
+
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--dim);
+      font-size: 11.5px;
+      cursor: pointer;
+      user-select: none;
+      padding: 0 4px
+    }
+
+    #studioFrame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #0e0f11
+    }
+
+    dialog {
+      background: #16181b;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-width: min(1200px, 95vw);
+      max-height: 90vh;
+      padding: 16px
+    }
+
+    dialog::backdrop {
+      background: #000a
+    }
+
+    .dlgHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .dlgHead h3 {
+      margin: 0;
+      font-size: 14px
+    }
+
+    #sheetGrid {
+      display: grid;
+      gap: 14px;
+      overflow: auto;
+      max-height: 74vh
+    }
+
+    .sheetCard {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0e0f11
+    }
+
+    .sheetCard .cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 10px;
+      background: #1a1d22;
+      font-size: 12px
+    }
+
+    .sheetCard img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer
+    }
+
+    .noteRow {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      margin-bottom: 7px;
+      background: #1c1f24;
+      cursor: pointer
+    }
+
+    .noteRow:hover {
+      border-color: var(--lime)
+    }
+
+    .noteRow .tag {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #2b303a;
+      color: var(--lime);
+      white-space: nowrap
+    }
+
+    .noteRow .tm {
+      font-family: ui-monospace, monospace;
+      color: #ffcc33;
+      white-space: nowrap
+    }
+
+    .noteRow .st {
+      font-size: 11px;
+      color: var(--dim);
+      margin-left: auto
+    }
+  </style>
+</head>
+
+<body>
+  <div id="topbar">
+    <div id="title"><span class="dot"></span><span id="slug">Film Studio</span><span id="total"></span></div>
+    <div id="tabs"></div>
+    <div class="ctrl">
+      <button id="prevBtn" class="btn" title="Bab sebelumnya (Alt+←)">◀</button>
+      <button id="nextBtn" class="btn" title="Bab berikutnya (Alt+→)">▶</button>
+      <label class="chk" title="Otomatis lanjut putar ke bab berikutnya saat bab ini selesai"><input type="checkbox"
+          id="autoNext" checked> Auto-lanjut</label>
+      <button id="sheetsBtn" class="btn" title="Lihat semua contact sheet & thumbnail">🖼 Sheet</button>
+      <button id="notesBtn" class="btn" title="Rekap semua catatan revisi lintas bab">📋 Catatan <span
+          id="notesSum"></span></button>
+    </div>
+  </div>
+  <iframe id="studioFrame" title="Motion Studio"></iframe>
+
+  <dialog id="modal">
+    <div class="dlgHead">
+      <h3 id="modalTitle"></h3><button class="btn" id="closeModal">Tutup</button>
+    </div>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <script>
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const fmtMin = s => { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const fmtTc = t => { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = t - m * 60; return `${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`; };
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    let FILM = null, CUR = 0;
+
+    function renderTabs() {
+      const box = $('#tabs'); box.innerHTML = '';
+      let sumOpen = 0;
+      FILM.chapters.forEach((c, i) => {
+        sumOpen += c.notes_open || 0;
+        const b = document.createElement('button');
+        b.className = 'tab' + (i === CUR ? ' on' : '');
+        b.title = `${c.dir} · ${fmtMin(c.dur)}${c.dead_pct != null ? ' · deadscan ' + c.dead_pct + '%' : ''}`;
+        b.innerHTML = `<span class="idx">${c.idx}</span><span>${esc(c.label)}</span><span class="dur">${fmtMin(c.dur)}</span>`
+          + (c.notes_open ? `<span class="nb">${c.notes_open}</span>` : '');
+        b.onclick = () => selectBab(i, { autoplay: false });
+        box.appendChild(b);
+      });
+      $('#prevBtn').disabled = CUR <= 0;
+      $('#nextBtn').disabled = CUR >= FILM.chapters.length - 1;
+      $('#notesSum').textContent = sumOpen ? `(${sumOpen})` : '';
+      const active = box.children[CUR];
+      if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+
+    let _navTimer = 0;
+    function selectBab(idx, opt = {}) {
+      if (!FILM || idx < 0 || idx >= FILM.chapters.length) return;
+      CUR = idx;
+      const ch = FILM.chapters[CUR];
+      location.hash = ch.dir;
+      document.title = `${ch.label} · ${FILM.slug} — Film Studio`;
+      const q = new URLSearchParams();
+      if (opt.autoplay) q.set('autoplay', '1');
+      if (opt.t != null) q.set('t', String(opt.t));
+      const qs = q.toString() ? '?' + q.toString() : '';
+      const targetUrl = `/ch/${encodeURIComponent(ch.dir)}/${qs}`;
+      const fr = $('#studioFrame');
+      clearTimeout(_navTimer);
+      if (fr.src && !fr.src.endsWith('about:blank')) {
+        fr.src = 'about:blank';
+        _navTimer = setTimeout(() => { fr.src = targetUrl; }, 35);
+      } else {
+        fr.src = targetUrl;
+      }
+      renderTabs();
+    }
+
+    async function refreshMeta() {
+      try {
+        FILM = await fetch('/api/film').then(r => r.json());
+        $('#slug').textContent = FILM.slug;
+        $('#total').textContent = `${FILM.chapters.length} bab · ${fmtMin(FILM.total_dur)}`;
+        renderTabs();
+      } catch (e) { }
+    }
+
+    $('#prevBtn').onclick = () => selectBab(CUR - 1);
+    $('#nextBtn').onclick = () => selectBab(CUR + 1);
+    $('#closeModal').onclick = () => $('#modal').close();
+
+    $('#sheetsBtn').onclick = () => {
+      if (!FILM) return;
+      $('#modalTitle').textContent = `Contact Sheet & Thumbnail · ${FILM.slug}`;
+      let html = '<div id="sheetGrid">';
+      if (FILM.thumb) {
+        html += `<div class="sheetCard"><div class="cap"><b>Thumbnail YouTube (1280×720)</b><span style="color:var(--dim)">Studio Ahpo</span></div><img src="${FILM.thumb}" alt="thumbnail"></div>`;
+      }
+      FILM.chapters.forEach((c, i) => {
+        if (!c.sheet) return;
+        html += `<div class="sheetCard"><div class="cap"><b>${c.idx}. ${esc(c.label)} (${fmtMin(c.dur)})</b>
+      <span>${c.dead_pct != null ? `deadscan ${c.dead_pct}% · ` : ''}<button class="btn" data-go="${i}">Buka di Studio</button></span></div>
+      <img src="${c.sheet}" alt="${esc(c.dir)}" data-go="${i}"></div>`;
+      });
+      html += '</div>';
+      $('#modalBody').innerHTML = html;
+      $('#modalBody').onclick = e => {
+        const g = e.target.dataset.go;
+        if (g !== undefined) { $('#modal').close(); selectBab(+g); }
+      };
+      $('#modal').showModal();
+    };
+
+    $('#notesBtn').onclick = async () => {
+      $('#modalTitle').textContent = `Rekap Catatan Revisi (${FILM.slug})`;
+      const list = await fetch('/api/all-notes').then(r => r.json());
+      if (!list.length) {
+        $('#modalBody').innerHTML = '<p style="color:var(--dim)">Belum ada catatan revisi di bab mana pun. Tambahkan lewat panel kanan Motion Studio.</p>';
+      } else {
+        $('#modalBody').innerHTML = '<div style="max-height:70vh;overflow:auto">' + list.map(n => `
+      <div class="noteRow" data-bab="${esc(n.bab)}" data-t="${n.t0 || 0}">
+        <span class="tag">${esc(n.bab)}</span>
+        <span class="tm">${fmtTc(n.t0)}${n.t1 && n.t1 > n.t0 ? '–' + fmtTc(n.t1) : ''}</span>
+        <span>${esc(n.text)}</span>
+        <span class="st">${esc(n.status || 'baru')}</span>
+      </div>`).join('') + '</div>';
+        $('#modalBody').onclick = e => {
+          const row = e.target.closest('.noteRow'); if (!row) return;
+          const idx = FILM.chapters.findIndex(c => c.dir === row.dataset.bab);
+          if (idx >= 0) { $('#modal').close(); selectBab(idx, { t: parseFloat(row.dataset.t) || 0 }); }
+        };
+      }
+      $('#modal').showModal();
+    };
+
+    addEventListener('message', e => {
+      const d = e.data; if (!d || typeof d !== 'object') return;
+      if (d.type === 'studio-ended' && $('#autoNext').checked && CUR < FILM.chapters.length - 1) {
+        selectBab(CUR + 1, { autoplay: true });
+      } else if (d.type === 'studio-nav') {
+        selectBab(CUR + (d.dir > 0 ? 1 : -1));
+      }
+    });
+
+    addEventListener('keydown', e => {
+      if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); selectBab(CUR - 1); }
+      else if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); selectBab(CUR + 1); }
+    });
+
+    (async () => {
+      await refreshMeta();
+      const h = location.hash.replace(/^#/, '');
+      const idx = Math.max(0, FILM.chapters.findIndex(c => c.dir === h));
+      selectBab(idx);
+      setInterval(refreshMeta, 5000);
+    })();
+  </script>
+</body>
+
+</html>

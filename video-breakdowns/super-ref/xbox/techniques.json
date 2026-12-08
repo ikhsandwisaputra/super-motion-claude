@@ -1,0 +1,300 @@
+[
+  {
+    "id": "cf_cursor_dimmed_highlight",
+    "name": "Web Scroll + Dimmed-Focus Cursor-Driven Coral Highlight",
+    "category": "evidence_typography",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "00:08.50-00:11.24",
+      "16:05-16:10",
+      "18:00-18:05",
+      "21:10-21:15"
+    ],
+    "layer_stack": [
+      "L1 BG: High-res full article capture (#EBECEE off-white atau #121417 dark mode)",
+      "L2 Atmosfer/Veil: Translucent dim veil menurunkan teks non-target ke ~32% kontras (#B8B9BC) + top hero grey dim (opacity 0.55)",
+      "L3 Midground: Potongan kalimat kunci di-punch-out ulang pada kontras 100% (#1D1D1F / #FFFFFF)",
+      "L4 Evidence Highlight: Pita stabilo coral (#EBAC99 light / #E86F51 dark) mode multiply presisi per baris",
+      "L5 Foreground Cursor: Ikon tangan/panah vektor (#FFFFFF fill, 2px #111111 stroke) + shadow mikro mengikuti ujung depan stabilo",
+      "L6 Post-Grade: Micro dolly-in kontinu 1.00->1.15x saat baca agar tidak ada dead frame"
+    ],
+    "recipe_frames": "f00-f10 (0.33s): vertical page scroll easeOutQuart ke paragraf target; f12-f22 (0.33s): hero atas meredup (opacity 0->0.55) + push-in dimulai; f18: kursor mendarat di huruf awal; f20-f54 (1.13s, 34 frame): kursor meluncur kanan (easeInOutQuad) menarik pita stabilo kata-per-kata; f54-f82 (0.94s): active hold + micro-zoom 3%.",
+    "ahpo_role": "Menyiapkan screenshot artikel 2x lossless bebas iklan/cookie popup + menandai area teks bersih untuk verifikasi grid 0.05 (accurate-hl-and-theme-craft).",
+    "ahtor_engine_impl": "Canvas 2D modul cursor_dim_highlight.js: gambar artikel penuh -> lapis veil rgba(235,236,238,0.68) -> clip rect lebar w*inOutQuad(p) per baris hl untuk menggambar ulang teks tajam 100% + pita multiply rgba(235,172,153,0.55) -> sinkronkan kursor SVG & kamera micro-zoom; gunakan koordinat hl terverifikasi grid 0.05.",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_os_window_3d_cascade",
+    "name": "Seamless Light-to-Dark Transition + OS-Window Cascade Stack",
+    "category": "ui_spatial_staging",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "00:12.20-00:17.00",
+      "17:45-17:48"
+    ],
+    "layer_stack": [
+      "L1 BG: Lapisan sebelumnya (artikel web) yang meredup ke scrim obsidian #18191B (opacity 0.93, menyisakan 7% siluet kedalaman)",
+      "L2 Midground Window 1: Bingkai OS abu-abu #D5D7DA (border-radius 0px, bezel 12px, header 38px) + judul file bold kiri ('gta6_cd.jpg') + tombol vektor '— □ X' kanan",
+      "L3 Media Viewport 1: Foto/video isi penuh di dalam bingkai",
+      "L4 Foreground Shadow: Drop shadow lembut bertingkat (0 18px 40px rgba(0,0,0,0.55)) memisahkan tumpukan jendela",
+      "L5 Foreground Window 2: Jendela kedua ('rockstar.png' berisi video neon hidup) dengan offset kaskade desktop (+75px X, +65px Y)",
+      "L6 Post-Grade: Drift zoom halus 1.00->1.04x seluruh stack"
+    ],
+    "recipe_frames": "f00-f12 (0.40s, 12 frame): Window 1 meluncur naik dari bawah (translateY +420px->0, easeOutQuint, 0 overshoot) tepat pada kata VO + micro UI-pop SFX; f08-f24 (0.53s, 16 frame): latar belakang cross-dissolve ke scrim obsidian 93%; f14-f28: Window 1 geser mikro kiri-atas (-18px, -12px); f28-f44 (0.54s, 16 frame): Window 2 meluncur naik menimpa di kanan-bawah; f44-f76: floating hold sinkron.",
+    "ahpo_role": "Mengkurasi, memotong proporsional, dan menyelaraskan color grade foto/klip isi jendela agar kontras tajam di dalam bingkai abu netral #D5D7DA.",
+    "ahtor_engine_impl": "Canvas/HTML modul os_window_stack.js: render chrome window prosedural (tanpa raster pecah) + video element hidup di dalam viewport + easing outQuint(p) + crossfade scrim latar 0.53s + 2x soft non-tonal UI pop SFX (-20 dB) di beat VO.",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_zero_box_dark_headline",
+    "name": "Zero-Box Dark-Mode Blurred Headline Reveal (Kotaku Style)",
+    "category": "evidence_typography",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "00:21.20-00:26.50"
+    ],
+    "layer_stack": [
+      "L1 BG: Full-bleed living B-roll footage (expo crowd) bergerak pelan",
+      "L2 Atmosfer/Scrim: Dark scrim opacity 0->0.80 + subtle blur/vignette tepi",
+      "L3 Brand Mark: Logo media sumber asli (Kotaku kuning #F4C424) rata kiri",
+      "L4 Headline Typography: Sans bold putih murni #FFFFFF, leading ketat 1.18, aksen italic pada kata kunci ('GTA 6'), drop shadow halus (0 2px 14px rgba(0,0,0,0.75))",
+      "L5 Subhead Context: Teks abu #A0A4AA kecil rata kiri di bawah headline",
+      "L6 Post-Grade: Slow scale drift 0.98->1.02x tanpa kotak border sama sekali"
+    ],
+    "recipe_frames": "f00-f22 (0.73s): footage penuh berjalan terang; f24-f36 (0.40s, 12 frame): scrim gelap naik 0->0.80 bersamaan editorial fade-in grup teks (opacity 0->1, scale 0.98->1.00, easeOutCubic); f36-f64+: hold baca 3.5-4s dengan kerumunan di latar tetap hidup redup.",
+    "ahpo_role": "Menyiapkan logo sumber media SVG/PNG transparan resmi dan footage B-roll full-bleed relevan.",
+    "ahtor_engine_impl": "Komponen eviden full-bleed di Super Motion: hindari kotak/pill border (memenuhi Anti-Flop rule), pakai living video plate + scrim 0.80 + editorial settle 0.40s + teks bersih bebas collision.",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_dof_horizontal_timeline_token",
+    "name": "Horizontal Dark-Grid Timeline with Traveling Orange Token & Shallow DOF",
+    "category": "timeline_data_viz",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "01:02.50-01:13.50"
+    ],
+    "layer_stack": [
+      "L1 BG: Obsidian void #090A0B",
+      "L2 Atmosfer/Grid: Bidang 3D perspektif diagonal tipis #22252A dengan tint hangat oranye samar di kiri & dingin di kanan",
+      "L3 Midground Rail: Garis rel horizontal 2px #E8EAEE dengan tapered glow halus di tiap soket kotak hollow 28x28px",
+      "L4 Cutout/Media: Video/foto peristiwa 16:9 terpasang langsung di atas/bawah rel tanpa bingkai tebal",
+      "L5 Active Token & Type: Kotak solid oranye #F05A28 meluncur antar soket + bingkai garis putih 34x34px sedikit offset + label DIN/Barlow Condensed Light #F4F5F7 (glow 6px)",
+      "L6 Foreground DOF: Camera Lens Blur progresif — node tengah 100% tajam, node tetangga kiri & kanan buram alami"
+    ],
+    "recipe_frames": "f10-f24 (0.47s, 14 frame): cross-dissolve dari gameplay ke timeline; f24-f40: hold Node 1; f42-f56 (0.47s, 14 frame): Token Oranye #F05A28 lepas dari soket Node 1 dan meluncur menyusuri rel masuk ke soket Node 2 tepat pada kata VO; f42-f74 (1.07s, 32 frame): kamera 3D pan horizontal (easeInOutCubic) memusatkan Node 2 ke zona tajam DOF; berulang mulus di 01:06.1 & 01:08.0.",
+    "ahpo_role": "Menyiapkan klip/thumbnail peristiwa terpotong rapi 16:9 dengan color grade dokumenter konsisten agar menyatu di ruang obsidian.",
+    "ahtor_engine_impl": "Modul dof_timeline_token.js: kamera 3D/2.5D dengan O(1) RAM Half-Res Scratch DOF (v2-spatial-vox-anti-ppt): gambar node tajam di canvas utama bila |x - cx| < 0.2*W, dan blit semua node pinggir lewat 1 scratch canvas 640x360 dengan blur 5px; token oranye memimpin 0.15s di depan kurva kamera.",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_liquid_drain_typographic_gauge",
+    "name": "Giant Typographic Liquid-Drain Stat Gauge ($1 -> -$0.64)",
+    "category": "data_visualization",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "01:25.20-01:31.50"
+    ],
+    "layer_stack": [
+      "L1 BG: Footage wawancara/dokumenter hidup",
+      "L2 Atmosfer/Scrim: Scrim hitam 87% + Gaussian blur 4px agar subjek latar tetap hidup samar",
+      "L3 Midground Wireframe Glyph: Outline vektor 1.5px #D6D8DC huruf '$1' raksasa (fill transparan)",
+      "L4 Liquid Fill Layer: Isi solid coral-red #EF5350 ter-klip ke siluet huruf '$1', menyusut dari atas ke bawah hingga tersisa 36%",
+      "L5 Technical Caliper Annotation: Kurung siku dimensi 1px #A0A4AB tepat setinggi area tersisa + teks condensed merah '- $0.64'",
+      "L6 Post-Grade: Fokus tunggal murni tanpa box/card"
+    ],
+    "recipe_frames": "f16-f28 (0.40s, 12 frame): footage latar meredup 0->0.87; f28-f42 (0.47s, 14 frame): '$1' perak-putih #D4D4D8 + kaliper fade-in; f44-f54 (0.33s, 10 frame): warna isi berpindah halus dari perak -> merah bahaya #EF5350; f54-f76 (0.74s, 22 frame): top-down clipping mask turun cepat lalu melambat presisi (easeOutExpo) mengosongkan 64% bagian atas menjadi wireframe, berhenti tepat sejajar kaliper '- $0.64'.",
+    "ahpo_role": "Menyediakan footage dokumenter berwajah/aksi subjek jelas untuk latar scrim hidup.",
+    "ahtor_engine_impl": "Canvas 2D / SVG modul liquid_drain_gauge.js: gambar strokeText('#D6D8DC', 1.5px) -> ctx.clip() persegi dari y = topY + H*0.64*outExpo(p) -> fillText('#EF5350') -> tambahkan sublabel wajib '≈ Rp…' (rupiah-on-screen.md) di sebelah kaliper untuk audiens Indonesia.",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_volumetric_chromatic_title",
+    "name": "Anamorphic Chromatic De-Blur + Sweeping Volumetric Light-Beam Title",
+    "category": "title_identity",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "01:49.50-01:55.50"
+    ],
+    "layer_stack": [
+      "L1 BG: Obsidian pitch black #050608 dengan pantulan lantai biru navy gelap samar",
+      "L2 Atmosfer/Light Beams: 3 pilar cahaya volumetrik diagonal (putih hangat di atas, bleed lembut ke bawah) menyapu perlahan kiri->kanan",
+      "L3 Hero Wordmark: Geometric sans bersih putih #FFFFFF di tengah panggung",
+      "L4 Chromatic Optical Reveal: Directional horizontal blur + pemisahan RGB anamorfik (cyan -14px, red +14px) yang menguncup tajam ke 0px",
+      "L5 Audio Sync: Silence drop dramatis 1.4 detik tepat setelah title selesai (114.3-115.7s)"
+    ],
+    "recipe_frames": "f22-f28 (0.20s, 6 frame): footage arsip fade cepat ke hitam; f28-f40 (0.40s, 12 frame): logo muncul dari horizontal blur berat + RGB split ±14px lalu terkunci tajam (easeOutQuart) pada f40; f32-f88+: 3 berkas cahaya volumetrik menyapu halus kiri ke kanan di belakang logo selama ~4 detik.",
+    "ahpo_role": "Membuat desain wordmark/ikon vektor SVG beresolusi tak terbatas untuk judul film atau segmen besar.",
+    "ahtor_engine_impl": "WebGL2 / Canvas post-pass: 3-pass RGB channel shift dengan horizontal box blur yang mengecil via outQuart(p) + 3 quad gradient additive bergerak miring di belakang logo; padukan silence drop 0.8-1.4s sebelum masuk tesis utama.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_rgb_ca_grid_chapter_portal",
+    "name": "RGB Chromatic-Aberration 3D Perspective Grid Chapter Portal",
+    "category": "chapter_portal",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "03:48.50-03:51.50",
+      "07:54-07:58",
+      "10:14-10:18",
+      "15:19-15:23",
+      "22:39-22:43"
+    ],
+    "layer_stack": [
+      "L1 BG: Pure obsidian #060709",
+      "L2 Atmosfer/Shader Grid: Bidang wireframe 3D miring (rotateX ~58°, rotateZ ~-18°) dengan aberasi kromatik RGB (R -2.5px, G 0, B +2.5px) + radial edge blur + warm amber bleed #5A2810 di sudut kiri atas",
+      "L3 Midground Inset Frame: Jendela footage 16:9 (80% x 81% viewport, sudut 0px) berisi klip hidup ber-tint tematik per bab (dihilangkan pada bab Conclusion agar final)",
+      "L4 Source Credit: Label kecil semi-transparan kiri atas inset ('Game Informer')",
+      "L5 Hero Chapter Title: Bold condensed white #FFFFFF (DIN Condensed / Oswald) tepat di tengah + drop shadow halus (0 4px 20px rgba(0,0,0,0.65))",
+      "L6 Audio Breather: Musik Rhodes/synth penuh 3.5 detik tanpa VO sebagai reset mental antar bab"
+    ],
+    "recipe_frames": "Hold 3.0-3.5s dengan footage inset terus hidup & grid RGB-CA bergeser sangat pelan; keluar di f72-f88 (0.54s, 16 frame): cross-dissolve halus ke adegan pembuka bab (mis. stempel tanggal italic serif 'March 1st, 1999').",
+    "ahpo_role": "Memilih & me-grade 1 klip footage ikonik 4-5 detik per bab (tanpa watermark) dengan tint warna sesuai mood bab.",
+    "ahtor_engine_impl": "Modul WebGL2 portal_rgb_grid.js: fragment shader 1-pass memproyeksikan ray-plane grid + 3-sample RGB UV offset + radial blur tepi; ubah geometri pola grid sesuai tema film (memenuhi aturan portal-no-qr & accurate-hl-and-theme-craft dark-first).",
+    "priority": "P0_SIGNATURE"
+  },
+  {
+    "id": "cf_3d_tabletop_magazine_drop",
+    "name": "Studio Radial-Spotlight Tabletop + 3D Magazine Z-Drop (Paper Slap)",
+    "category": "mixed_media_physical",
+    "style_bucket": "coldfusion_white_room_tactile",
+    "timestamps": [
+      "03:52.00-04:02.00"
+    ],
+    "layer_stack": [
+      "L1 BG: Radial studio spotlight hangat (#EBEAE6 tengah -> #B0AEA8 tepi vignette)",
+      "L2 Midground Date Anchor: Tanggal italic serif redup ('March 1st, 1999') di atas permukaan meja",
+      "L3 Physical Prop 1: Sampul majalah Newsweek penuh (tepi tajam, bayangan jatuh realistis, rotasi -14°)",
+      "L4 Physical Prop 2: Sampul majalah PSM PS2 jatuh menimpa di atas Newsweek (rotasi -2°, bayangan tumpuk)",
+      "L5 Motion Blur & Audio: Motion blur vertikal nyata pada 7-8 frame jatuh + real organic paper-slap SFX"
+    ],
+    "recipe_frames": "03:53.0-03:53.3 (7-8 frame = 0.25s): Newsweek jatuh dari Z-height kamera (scale 1.55->1.00, rotateZ -24°->-14°, easeOutQuart, directional blur) tepat di kata 'Bill Gates', lalu drift halus 1.00->1.04x; 03:56.8-03:57.1 (7-8 frame): PSM jatuh menimpa tepat di atas Newsweek pada kata 'PlayStation' disertai SFX tepukan majalah organik.",
+    "ahpo_role": "Mencari & membersihkan sampul majalah/dokumen fisik arsip resolusi tinggi (luruskan perspektif, bersihkan lipatan cacat, export PNG tajam).",
+    "ahtor_engine_impl": "Super Motion 3D/Canvas tabletop rig: latar radial gradient studio + properti jatuh Z (scale + blur shutter-angle 180° selama 8 frame + shadow offset menyusut proporsional terhadap ketinggian Z agar terlihat benar-benar mendarat di meja) + SFX paper slap organik (-19 dB).",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_editorial_serif_amber_quote",
+    "name": "Documentary Editorial Serif Quote with Warm Amber Quotation Marks",
+    "category": "evidence_typography",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "04:50-04:56",
+      "09:15-09:22",
+      "11:30-11:42",
+      "15:10-15:17",
+      "17:20-17:37"
+    ],
+    "layer_stack": [
+      "L1 BG: Footage narasumber / arsip hidup",
+      "L2 Atmosfer/Scrim: Dim ke ~32% luminansi + Gaussian blur 5px + shadow tint teal-obsidian #0C1114",
+      "L3 Hero Quote Body: Classical Editorial Serif (Playfair Display / EB Garamond) putih murni #FFFFFF rata tengah (lebar aman <=65%), shadow 0 2px 12px rgba(0,0,0,0.85)",
+      "L4 Signature Micro-Accent: Tanda kutip buka & tutup (“ ”) diberi warna amber-oranye hangat #E68A38"
+    ],
+    "recipe_frames": "Scrim & blur masuk halus dalam 0.40s (12 frame); teks kutipan fade-in per bait/paragraf sinkron VO (0.35s easeOutCubic) dan bertahan penuh >=3 detik untuk kenyamanan baca; zero card border.",
+    "ahpo_role": "Menyediakan footage interview/arsip subjek relevan berdurasi cukup untuk latar hidup.",
+    "ahtor_engine_impl": "Template tipografi quote di kit film: pisahkan span tanda kutip dengan warna aksen rumah/amber (#E68A38 atau #C8F53C tergantung mood) + scrim latar 0.68 + blur 5px pada half-res scratch canvas.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_white_room_pan_and_lineup",
+    "name": "White-Room Isometric Grid Portrait Lineup + Continuous Vertical Camera Pan",
+    "category": "spatial_camera_transition",
+    "style_bucket": "coldfusion_white_room_tactile",
+    "timestamps": [
+      "05:05-05:16",
+      "10:20-10:32"
+    ],
+    "layer_stack": [
+      "L1 BG: Kanvas putih-galeri #F8F9FA/#FFFFFF dengan grid perspektif abu sangat halus (rgba(0,0,0,0.045)) atau tekstur kertas samar",
+      "L2 Atmosfer/Shadows: Bayangan jatuh melayang (+38px X, +44px Y, blur 18px, rgba(0,0,0,0.20)) untuk kartu potret; atau bayangan kontak lantai elips (blur 22px, rgba(0,0,0,0.28)) untuk cutout konsol",
+      "L3 Subject Layer: 4 potret pendiri ter-stagger Y ('TED, OTTO, KEVIN, SEAMUS') dengan bar nama slate-teal #4F6A73 + teks amber #F5A623; atau 3 cutout konsol sejajar baseline ('360 / Slim / E')",
+      "L4 Continuous Canvas Neighbor: Adegan berikutnya ('Microsoft DirectXbox') diletakkan di ruang kanvas yang sama persis di atasnya",
+      "L5 Camera Motion: Pan vertikal kontinu 18 frame menggantikan hard cut"
+    ],
+    "recipe_frames": "f00-f18 (0.60s, 18 frame): seluruh kanvas white-room bergeser vertikal ke bawah (kamera pan ke atas, easeInOutCubic), mendorong 4 potret pendiri keluar tepi bawah sementara logotype 'Microsoft DirectXbox' (dengan 'box' hijau Xbox) masuk dari tepi atas dan mengunci di tengah pada f20; diikuti hold baca bersih.",
+    "ahpo_role": "Melakukan hapus_bg presisi tinggi pada foto produk/konsol (tepi halus tanpa halo putih) + normalisasi cahaya & crop seragam pada potret tokoh.",
+    "ahtor_engine_impl": "World-space 2D/3D camera di Super Motion: letakkan dua beat berurutan pada koordinat Y berbeda (y=0 dan y=-1080) dalam 1 white-room world, lalu animasikan camera.y dengan inOutCubic(0.60s) sehingga perpindahan terasa menyatu tanpa cut kasar.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_3d_surface_mapped_hardware",
+    "name": "3D Perspective Surface-Mapped Typography on Physical Hardware",
+    "category": "3d_integration",
+    "style_bucket": "coldfusion_white_room_tactile",
+    "timestamps": [
+      "13:29-13:33"
+    ],
+    "layer_stack": [
+      "L1 BG: Foto produk penuh beresolusi tinggi (PS4 ditumpuk di atas Xbox One di meja studio putih)",
+      "L2 Surface Plane 1: Teks '$399' biru PlayStation (#2389E8) ter-warp perspektif (rotateX ~58°, rotateZ ~-14°) menempel datar pada bidang matte atas PS4",
+      "L3 Surface Plane 2: Teks '$499' hijau Xbox (#5CD62B) ter-warp ringan (rotateY ~-8°) menempel pada faceplate depan Xbox One",
+      "L4 Lighting Match: Penyesuaian halus opacity/softness agar warna teks mengikuti jatuhan cahaya plastik matte (tidak terlihat tempelan stiker datar)"
+    ],
+    "recipe_frames": "Teks harga muncul fade/wipe lembut (0.30s) tepat saat narator menyebut komparasi harga $399 vs $499, ikut bergerak 1:1 dengan slow zoom foto produk sehingga perspektif tidak pernah tergelincir.",
+    "ahpo_role": "Memilih foto produk berbidang datar jelas dengan sudut perspektif konsisten + menyediakan mask halangan bila ada kabel/tangan di depan permukaan.",
+    "ahtor_engine_impl": "CSS3D matrix3d / Three.js PlaneGeometry atau Canvas homography transform menempelkan teks vektor langsung ke koordinat 4 sudut bidang objek, lalu render dalam 1 transformasi kamera bersama foto.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_radial_ecosystem_galaxy",
+    "name": "Radial Hub-and-Spoke Ecosystem Logo Galaxy",
+    "category": "data_visualization",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "14:58-15:04"
+    ],
+    "layer_stack": [
+      "L1 BG: Deep obsidian #0C0D0F",
+      "L2 Midground Spokes: Garis jari-jari 1px rgba(255,255,255,0.14) memancar dari pusat ke dua cincin konsentris",
+      "L3 Inline Metadata: Label tahun kecil #7A7F88 ('2002', '2014', 'est. 2010', '2018', '2020') berotasi sejajar garis jari-jari",
+      "L4 Hub Center: Logo induk putih bersih ('XBOX GAME STUDIOS')",
+      "L5 Ring 1 & Ring 2 Nodes: Logo SVG/PNG asli seluruh anak perusahaan/studio (Ring 1) dan franchise/IP utama (Ring 2) tanpa kotak buatan"
+    ],
+    "recipe_frames": "Hub pusat muncul lebih dulu, diikuti garis jari-jari memancar keluar (stroke-dashoffset staggered 0.50s) dan logo Ring 1 -> Ring 2 fade/scale-in (0.92->1.00) sembari kamera melakukan slow zoom-out mengungkapkan skala penuh ekosistem.",
+    "ahpo_role": "Asset Hunter + Ahpo: mengumpulkan seluruh logo SVG/PNG resmi berlatar transparan yang sudah diseimbangkan luminansinya untuk latar gelap #0C0D0F (dilarang ikon kotak teks palsu).",
+    "ahtor_engine_impl": "Layout polar otomatis di Canvas/SVG (cx + r*cos(theta), cy + r*sin(theta)): gambar garis spoke beranimasi + teks tahun dengan ctx.rotate(theta) + logo resmi ber-stagger progresif + kamera dolly-out halus.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_3d_tilted_dark_article_and_scanline",
+    "name": "3D-Tilted Full-Bleed Dark Article & Forensic RGB-Scanline Monitor Callout",
+    "category": "evidence_typography",
+    "style_bucket": "coldfusion_clean_tech_editorial",
+    "timestamps": [
+      "13:20-13:24",
+      "15:35-15:39",
+      "16:14-16:26",
+      "17:50-17:56"
+    ],
+    "layer_stack": [
+      "L1 BG: Screenshot dark-mode penuh full-bleed (The Verge #131415 atau profil Xbox AMRAHSHSA) tanpa frame browser palsu",
+      "L2 3D Plane / Monitor Texture: Transformasi 3D perspektif (rotateY -16°, rotateX 8°, rotateZ 4°, perspective 900px) untuk artikel; ATAU overlay vertical RGB aperture-grille scanlines (2px strip gelap 25% + tint teal-indigo) untuk tampilan investigasi monitor",
+      "L3 Callout Annotation: Panah brush-tapered merah-oranye #E8452A menunjuk langsung ke angka bukti ('10,870') + label italic condensed putih ('Asha Sharma Gamerscore')",
+      "L4 Camera Glide: Sweeping drift lambat menyusuri headline atau angka bukti"
+    ],
+    "recipe_frames": "Artikel masuk full-bleed sudah dalam sudut 3D elegan dan kamera melayang lembut ~1.00->1.06x menyusuri judul; pada varian forensik (16:15), panah brush merah tergambar dari kanan ke kiri (0.30s easeOutCubic) diikuti teks italic menunjuk tepat ke angka kunci.",
+    "ahpo_role": "Mengambil screenshot dark-mode native resolusi 2x bersih tanpa scrollbar/ekstensi browser.",
+    "ahtor_engine_impl": "CSS3D/WebGL plane tilt dengan smooth camera drift; untuk varian forensik tambahkan procedural pattern vertical 2px scanline + subtle chromatic tint + SVG brush-arrow dengan animasi stroke-dashoffset.",
+    "priority": "P1_HIGH"
+  },
+  {
+    "id": "cf_financial_contrast_glide_and_orgtree",
+    "name": "Financial Contrast Glide ($20B -> -$500M) + Frosted Org-Tree to Corporate Data Table",
+    "category": "data_visualization",
+    "style_bucket": "coldfusion_dual_polarity_finance",
+    "timestamps": [
+      "18:56.00-19:07.00",
+      "20:30.00-20:50.00"
+    ],
+    "layer_stack": [
+      "L1 Dark Mode Financial Glide (18:56): Artikel Bloomberg redup (scrim 84%) + angka '$20 Billion' (#2EE85A) meluncur ke kiri + panah '→' & '-$500 Million' (#E84C3D) muncul di kanan, lalu scrim terangkat kembali ke artikel",
+      "L2 Frosted Light Org-Tree (20:30): Kanvas alabaster #ECEEEF + ghost blur banner sebelumnya (opacity 0.18, blur 18px) + judul '20% workforce reduction' naik + garis T ortogonal 1.5px #1C1D20 tergambar simetris ke cabang '3,200 roles (FY 2027)' & '1,600 roles (Immediate)'",
+      "L3 Corporate Data Table (20:41): Cross-dissolve 1.5s ke tabel putih header navy #0C1F38, zebra rows #FFFFFF/#F6F8FA, logo studio resmi, angka revenue hijau #1F8A3B + slow horizontal camera pan"
+    ],
+    "recipe_frames": "Glide: 18:56.8 scrim 0->0.84 + '$20B' fade-in tengah -> f20-f62 (1.40s, 42 frame) '$20B' glide kiri (x 50%->21%, easeInOutCubic) -> f82-f92 (0.33s, 10 frame) '→ -$500M' fade-in kanan -> 19:06.5 scrim turun kembali ke 0. Org-Tree: 20:31.2-20:32.2 (1.0s) '20%' naik -115px bersamaan bracket T tergambar -> 20:33.6 (0.47s) cabang kiri fade-in -> 20:36.2 (0.80s) cabang kanan fade-in -> 20:39.5-20:41.0 (1.5s) dissolve ke tabel korporat yang pan horizontal lambat.",
+    "ahpo_role": "Menyiapkan screenshot artikel keuangan latar (Bloomberg), banner yang di-frost, dan logo resmi warna asli tiap studio untuk kolom 1 tabel korporat.",
+    "ahtor_engine_impl": "Gabungkan 2 modul: (1) financial_contrast_glide.js (overlay dinamis di atas artikel hidup + sublabel '≈ Rp…' wajib), (2) frosted_org_tree.js (1-pass small offscreen blur cache 320x180 -> animasi garis T sinkron words_edit.json -> dissolve ke HTML/Canvas table dengan smooth horizontal pan).",
+    "priority": "P0_SIGNATURE"
+  }
+]

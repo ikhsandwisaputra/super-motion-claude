@@ -13,11 +13,12 @@ Ringkasan untuk AI/kolaborator yang membaca repo ini. Sumber kebenaran tetap fil
   (artikel, headline — tahan ≥ 2 detik, ada tab "Sumber").
 - Pembuka **RNC "Satu Baris"** (depth-row, kamera mundur), lalu bab-bab (`### Bab N`) dengan **portal bab** yang
   dirancang khusus per film (QR sudah pensiun).
-- Transisi "hits" (`IKHSAN-YOUTUBE/_transisi`) sepanjang video, tiap film ≥ 2 potongan baru.
+- Transisi "hits" (`IKHSAN-YOUTUBE/_transisi`) sepanjang video, tiap film ≥ 2 potongan baru. **WAJIB audit visual 1fps tiap pack & tiap frame hasil potong `tx/`** — pack ThinkMakePush punya intro CTA *"THINK MAKE PUSH · SUBSCRIBE · NEW OVERLAYS EACH WEEK"* di detik `0–6 s` dan outro watermark logo di `5–7 s` terakhir; DILARANG KERAS potong di zona itu!
+- Outro / End Screen (Ikhsan, 2026-11-25): **JANGAN tampilkan kotak atau thumbnail rekomendasi video lagi** di outro — biarkan sisi kanan tetap foto latar bersih supaya boss pilih sendiri elemen End Screen di YouTube Studio; cukup tampilkan ajakan **Subscribe** dan animasi **nyalakan bel**, dan tulisan tombol WAJIB **`SUBSCRIBE`** → **`SUBSCRIBED`** (bukan `IKUTI CHANNEL`).
 - VO Indonesia santai-baku ("kita/kamu"), ElevenLabs `eleven_v4`. Musik bab tenang dan pelan; skor kencang hanya di intro.
 - SFX sinematik di tiap aksi UI (klik, ketik, popup) + lapisan film; **dilarang** bunyi "ting"/bel/chime.
 - Tiap angka US$ diberi "≈ Rp…" di layar (kurs JISDOR + tanggal), warna ivory.
-- Larangan: tampilan PPT/slide statis > 4 s, template Bento/Tailwind, ikon palsu, look vintage/film jadul, konsep kertas.
+- Larangan: tampilan PPT/slide statis > 4 s, template Bento/Tailwind, ikon palsu, look vintage/film jadul, konsep kertas, **cutout/crop orang melayang di `intro` ("Satu Baris") atau foto terpotong-potong — di intro dan latar tampilkan foto utuh full gambar (`doc: true` / full-bleed), cutout hanya dipakai di efek *Foto Jadi Ruang* (latar asli tetap utuh di belakang) atau thumbnail (Ikhsan, 2026-11-24)**.
 
 ## Season 3 — gaya TERBARU (mulai 2026-11-20)
 1. **Aksa** — maskot ASCII, "teman nonton kamu". Muncul 5.5–7.5 s, 2× di bab ≥ 120 s, 1× di bab pendek; kedip, 2–3
@@ -26,8 +27,8 @@ Ringkasan untuk AI/kolaborator yang membaca repo ini. Sumber kebenaran tetap fil
 3. **Foto Jadi Ruang** — foto dokumenter dijadikan ruang 3D (dolly + orbit + rack focus), kata raksasa berdiri di dalam
    ruang, tertutup subjek dan menjatuhkan bayangan.
 
-Film contoh terbaru: `IKHSAN-YOUTUBE/IKHSAN-YOUTUBE/cara-rockstar-bikin-gta-6/` (komponen `kit/s3.js`, `STATE.md`).
-Lab asal: `IKHSAN-YOUTUBE/demo-style-season3/` (`FORMULA.md`, `USULAN.md`, `src/aksa.js`).
+Film contoh terbaru: `IKHSAN-YOUTUBE/cara-rockstar-bikin-gta-6/` (komponen `kit/s3.js`, `STATE.md`).
+Lab asal: `IKHSAN-YOUTUBE/_demo/demo-style-season3/` (`FORMULA.md`, `USULAN.md`, `src/aksa.js`).
 
 ## Baca selanjutnya
 - `CLAUDE.md` — hukum dasar motion studio.

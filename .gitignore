@@ -24,3 +24,19 @@ IKHSAN-YOUTUBE/
 aksa-sfx/
 new-sfx/
 *.bak-*
+
+# 2026-12-08 (boss: "kode + dokumen saja" — repo ini PUBLIK)
+# file kantor Ecodigitus, video referensi orang lain, PDF, dan media baru tetap lokal
+EDIG-KANTOR/
+new-ref-video/
+*.pdf
+audio/voiceover/*
+!audio/voiceover/.gitkeep
+audio/music/edig-*
+video-breakdowns/super-ref/**/*.jpg
+video-breakdowns/super-ref/**/*.png
+video-breakdowns/super-ref/**/*.mp4
+video-breakdowns/super-ref/**/*.mp3
+video-breakdowns/super-ref/**/*.wav
+# symlink ke folder memori Claude pribadi
+.agent/memory

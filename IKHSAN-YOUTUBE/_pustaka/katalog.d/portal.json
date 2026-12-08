@@ -57,5 +57,31 @@
   ],
   "catatan": "Cooldown 2 film. Belum ada id ledger (register: garis-pindai-portal). SFX sfx/portal_sfx_garis-pindai.py; pratinjau galeri/pratinjau/portal.garis-pindai.jpg",
   "demo": false
+ },
+ {
+  "id": "portal.refractive-glass",
+  "nama": "addPortal",
+  "file": "js/portal/refractive-glass.js",
+  "tier": "alat",
+  "lihat": "Portal bab Magnates OpenAI: pita kaca buram horizontal mem-blur 3D emblem berputar + metallic light sweep",
+  "panggil": "addPortal(scene, {kicker:'BAB 2', title:'JUDUL', accent:'#72CAB1'})  // atau drawRefractivePortal()",
+  "asal": "super-ref openai (02:49)",
+  "film": ["demo-super-ref-lab"],
+  "tag": ["portal", "transisi bab", "magnates", "glass", "superref"],
+  "catatan": "Pasang via pustaka.py pakai <slug> --portal refractive-glass. Beri silence vacuum 0.8-1.2s sebelumnya.",
+  "demo": false
+ },
+ {
+  "id": "portal.rgb-grid",
+  "nama": "addPortal",
+  "file": "js/portal/rgb-grid.js",
+  "tier": "alat",
+  "lihat": "Portal bab ColdFusion: WebGL2 RGB-CA 3D Perspective Grid + jendela living footage 80%×81% (atau pureGrid)",
+  "panggil": "addPortal(scene, {kicker:'BAB 3', title:'JUDUL', pureGrid:false})  // atau drawRgbGridPortal()",
+  "asal": "super-ref xbox (03:50 & 22:40)",
+  "film": ["demo-super-ref-lab"],
+  "tag": ["portal", "transisi bab", "coldfusion", "webgl2", "superref"],
+  "catatan": "Pasang via pustaka.py pakai <slug> --portal rgb-grid. Cocok untuk breather Rhodes 3.5s tanpa VO.",
+  "demo": false
  }
 ]
